@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conexão Patinhas PG • Rede de Adoção Responsável de Ponta Grossa</title>
+<meta name="description" content="Projeto de Extensão Universitária (UEPG) que conecta pet shops, clínicas, ONGs e o CRAR de Ponta Grossa - PR a famílias responsáveis. Adoção 100% gratuita e solidária.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --amarelo:#FBBF24;
+  --amarelo-forte:#F59E0B;
+  --amarelo-claro:#FEF3C7;
+  --amarelo-suave:#FFF7D6;
+  --laranja:#F97316;
+  --laranja-esc:#EA580C;
+  --laranja-claro:#FFEDD5;
+  --creme:#FFFBEB;
+  --branco:#FFFFFF;
+  --texto:#1F2937;
+  --texto-2:#4B5563;
+  --cinza:#6B7280;
+  --borda:#F3E8D2;
+  --verde:#16A34A;
+  --verde-claro:#DCFCE7;
+  --wa:#25D366;
+  --azul:#2563EB;
+  --azul-claro:#DBEAFE;
+  --rosa:#DB2777;
+  --rosa-claro:#FCE7F3;
+  --raio:16px;
+  --raio-lg:24px;
+  --sombra:0 6px 24px -8px rgba(146, 64, 14, .18);
+  --sombra-lg:0 20px 50px -18px rgba(146, 64, 14, .35);
+  --grad:linear-gradient(135deg,#FBBF24 0%,#F97316 100%);
+  --fonte-titulo:'Nunito',system-ui,sans-serif;
+  --fonte-texto:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--fonte-texto);color:var(--texto);background:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.travado{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+h1,h2,h3,h4{font-family:var(--fonte-titulo);line-height:1.15;font-weight:800}
+.container{width:min(1200px,92%);margin-inline:auto}
+.icone{width:18px;height:18px;stroke-width:2.2;flex-shrink:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Fundo decorado com patinhas */
+.bg-patinhas{position:relative;isolation:isolate}
+.bg-patinhas::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23EA580C'%3E%3Cg transform='translate(20 22) rotate(-18)'%3E%3Cellipse cx='12' cy='18' rx='8' ry='7'/%3E%3Ccircle cx='3' cy='8' r='3.2'/%3E%3Ccircle cx='9' cy='2.5' r='3.2'/%3E%3Ccircle cx='16' cy='2.5' r='3.2'/%3E%3Ccircle cx='22' cy='8' r='3.2'/%3E%3C/g%3E%3Cg transform='translate(76 74) rotate(20)'%3E%3Cellipse cx='12' cy='18' rx='8' ry='7'/%3E%3Ccircle cx='3' cy='8' r='3.2'/%3E%3Ccircle cx='9' cy='2.5' r='3.2'/%3E%3Ccircle cx='16' cy='2.5' r='3.2'/%3E%3Ccircle cx='22' cy='8' r='3.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size:120px 120px}
+
+/* ===== BOTÕES ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;font-family:var(--fonte-titulo);font-size:1rem;transition:transform .2s, box-shadow .2s, background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primario{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(234,88,12,.7)}
+.btn-primario:hover{box-shadow:0 14px 28px -10px rgba(234,88,12,.85)}
+.btn-secundario{background:#fff;color:var(--laranja-esc);border:2px solid #FED7AA}
+.btn-secundario:hover{border-color:var(--laranja);background:var(--laranja-claro)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px -10px rgba(22,163,74,.8)}
+.btn-wa:hover{background:#1EBE5A}
+.btn-escuro{background:var(--texto);color:#fff}
+.btn-sm{padding:.6rem 1rem;font-size:.9rem}
+.btn-bloco{width:100%}
+.btn-perigo{background:#FEE2E2;color:#B91C1C}
+.btn-perigo:hover{background:#FECACA}
+.btn-fantasma{background:var(--amarelo-claro);color:#92400E}
+.btn-fantasma:hover{background:#FDE68A}
+.wa-svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s, box-shadow .3s, padding .3s;padding:.9rem 0}
+.navbar.rolado{background:rgba(255,251,235,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px -10px rgba(146,64,14,.25);padding:.55rem 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--fonte-titulo);font-weight:900;font-size:1.25rem;line-height:1}
+.logo-mascote{width:50px;height:50px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(234,88,12,.6);overflow:hidden;flex-shrink:0}
+.logo-mascote svg{width:46px;height:46px;margin-top:6px}
+.logo small{display:block;font-family:var(--fonte-texto);font-weight:600;font-size:.7rem;color:var(--laranja-esc);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.logo .pg{color:var(--laranja)}
+.nav-links{display:flex;align-items:center;gap:.3rem;list-style:none}
+.nav-links a{padding:.5rem .8rem;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--texto-2);transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a.ativo{background:var(--amarelo-claro);color:var(--laranja-esc)}
+.nav-acoes{display:flex;align-items:center;gap:.5rem}
+.menu-toggle{display:none;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:var(--sombra);align-items:center;justify-content:center}
+@media (max-width:1040px){
+  .nav-links{position:fixed;top:72px;left:4%;right:4%;flex-direction:column;align-items:stretch;background:#fff;border-radius:var(--raio-lg);padding:1rem;box-shadow:var(--sombra-lg);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+  .nav-links.aberto{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{display:block;padding:.85rem 1rem}
+  .menu-toggle{display:inline-flex}
+  .nav-acoes .btn-txt{display:none}
+  .nav-acoes .btn{padding:.7rem}
+}
+
+/* ===== HERO ===== */
+.hero{padding:8.5rem 0 4.5rem;background:radial-gradient(circle at 85% 20%,#FDE68A 0,transparent 42%),radial-gradient(circle at 5% 90%,#FED7AA 0,transparent 38%),var(--creme);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.tag-topo{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #FDE68A;color:#92400E;padding:.45rem .95rem;border-radius:999px;font-size:.85rem;font-weight:700;box-shadow:var(--sombra)}
+.tag-topo .ponto{width:8px;height:8px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px rgba(249,115,22,.2);animation:pulsar 2s infinite}
+@keyframes pulsar{50%{box-shadow:0 0 0 8px rgba(249,115,22,0)}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:1.2rem 0 1rem;letter-spacing:-.02em;font-weight:900}
+.hero h1 .destaque{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.hero h1 .sublinhado{position:relative;white-space:nowrap}
+.hero h1 .sublinhado svg{position:absolute;left:0;bottom:-.25em;width:100%;height:.45em}
+.hero p.lead{font-size:1.12rem;color:var(--texto-2);max-width:560px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.8rem}
+.hero-confianca{display:flex;flex-wrap:wrap;gap:1.2rem;color:var(--texto-2);font-size:.92rem;font-weight:600}
+.hero-confianca span{display:inline-flex;align-items:center;gap:.4rem}
+.hero-confianca .icone{color:var(--verde)}
+
+.hero-visual{position:relative;aspect-ratio:1/1;max-width:520px;margin-inline:auto;width:100%}
+.hero-blob{position:absolute;inset:6%;background:var(--grad);border-radius:58% 42% 50% 50% / 50% 55% 45% 50%;animation:blob 12s ease-in-out infinite;box-shadow:var(--sombra-lg)}
+.hero-blob::after{content:"";position:absolute;inset:7%;border-radius:inherit;border:3px dashed rgba(255,255,255,.55)}
+@keyframes blob{50%{border-radius:42% 58% 45% 55% / 55% 45% 55% 45%}}
+.hero-mascote{position:absolute;left:14%;right:14%;bottom:4%;top:12%;display:flex;align-items:flex-end;justify-content:center}
+.hero-mascote svg{width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(120,53,15,.35))}
+.balao{position:absolute;top:4%;left:50%;transform:translateX(-10%);background:#fff;padding:.65rem 1rem;border-radius:18px;font-family:var(--fonte-titulo);font-weight:800;color:var(--laranja-esc);box-shadow:var(--sombra);font-size:.95rem;animation:flutuar 4s ease-in-out infinite;z-index:3;white-space:nowrap}
+.balao::after{content:"";position:absolute;left:22px;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.foto-bolha{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;overflow:hidden;box-shadow:var(--sombra-lg);z-index:2;animation:flutuar 6s ease-in-out infinite}
+.foto-bolha img{width:100%;height:100%;object-fit:cover}
+.foto-bolha.b1{top:10%;left:-2%}
+.foto-bolha.b2{bottom:16%;right:-3%;animation-delay:-3s}
+.card-flutuante{position:absolute;background:#fff;border-radius:var(--raio);padding:.7rem .95rem;display:flex;align-items:center;gap:.65rem;box-shadow:var(--sombra-lg);z-index:4;animation:flutuar 5s ease-in-out infinite}
+.card-flutuante .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.card-flutuante strong{display:block;font-family:var(--fonte-titulo);font-size:1.15rem;line-height:1.1}
+.card-flutuante span{font-size:.78rem;color:var(--cinza);font-weight:600}
+.cf1{bottom:6%;left:-4%;animation-delay:-1s}
+.cf1 .ic{background:var(--laranja-claro);color:var(--laranja-esc)}
+.cf2{top:38%;right:-6%;animation-delay:-2.5s}
+.cf2 .ic{background:var(--amarelo-claro);color:#B45309}
+.cf3{top:44%;left:-8%;animation-delay:-4s}
+.cf3 .ic{background:var(--verde-claro);color:var(--verde)}
+@keyframes flutuar{50%{transform:translateY(-10px)}}
+.balao{animation-name:flutuarBalao}
+@keyframes flutuarBalao{0%,100%{transform:translateX(-10%) translateY(0)}50%{transform:translateX(-10%) translateY(-8px)}}
+
+/* Animações do mascote */
+.m-cabeca{transform-origin:120px 150px;animation:inclinar 5s ease-in-out infinite}
+@keyframes inclinar{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}85%{transform:rotate(4deg)}}
+.m-orelha-e{transform-origin:84px 74px;animation:orelha 3.5s ease-in-out infinite}
+.m-orelha-d{transform-origin:156px 74px;animation:orelha 3.5s ease-in-out infinite reverse;animation-delay:-.6s}
+@keyframes orelha{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-7deg)}94%{transform:rotate(3deg)}}
+.m-lingua{transform-origin:120px 141px;animation:lingua 1.2s ease-in-out infinite}
+@keyframes lingua{50%{transform:scaleY(1.12)}}
+.m-olho{transform-origin:center;transform-box:fill-box;animation:piscar 4.5s infinite}
+@keyframes piscar{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+@media (max-width:900px){
+  .hero{padding-top:7.5rem}
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero-texto{text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero-ctas,.hero-confianca{justify-content:center}
+  .hero-visual{max-width:420px}
+}
+@media (max-width:520px){
+  .card-flutuante{padding:.5rem .7rem;gap:.45rem}
+  .card-flutuante .ic{width:32px;height:32px}
+  .card-flutuante strong{font-size:.95rem}
+  .card-flutuante span{font-size:.68rem}
+  .cf3{display:none}
+  .cf1{left:0}.cf2{right:0}
+  .balao{font-size:.8rem}
+  .hero-ctas .btn{width:100%}
+}
+
+/* ===== FAIXA DE NÚMEROS ===== */
+.numeros{background:#fff;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.numeros-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2rem 0}
+.numero{display:flex;align-items:center;gap:.9rem;justify-content:center}
+.numero .ic{width:52px;height:52px;border-radius:16px;background:var(--amarelo-claro);color:var(--laranja-esc);display:grid;place-items:center}
+.numero .ic .icone{width:24px;height:24px}
+.numero strong{font-family:var(--fonte-titulo);font-size:1.8rem;font-weight:900;display:block;line-height:1}
+.numero span{font-size:.88rem;color:var(--cinza);font-weight:600}
+@media (max-width:820px){.numeros-grid{grid-template-columns:repeat(2,1fr)}.numero{justify-content:flex-start}}
+
+/* ===== SEÇÕES ===== */
+section{padding:5.5rem 0}
+.secao-branca{background:#fff}
+.cabecalho-secao{text-align:center;max-width:680px;margin:0 auto 2.8rem}
+.selo{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-esc);background:var(--laranja-claro);padding:.4rem .9rem;border-radius:999px;margin-bottom:.9rem}
+.cabecalho-secao h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:.8rem;letter-spacing:-.01em}
+.cabecalho-secao p{color:var(--texto-2);font-size:1.05rem}
+
+/* ===== FILTROS ===== */
+.filtros{background:#fff;border-radius:var(--raio-lg);padding:1.3rem;box-shadow:var(--sombra);border:1px solid var(--borda);display:grid;gap:1rem;margin-bottom:1.6rem}
+.filtros-linha{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;align-items:end}
+.campo-rotulo{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);margin-bottom:.45rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.6rem 1rem;border-radius:999px;background:var(--creme);border:2px solid var(--borda);font-weight:700;font-size:.92rem;transition:.2s;display:inline-flex;align-items:center;gap:.35rem}
+.chip:hover{border-color:var(--amarelo)}
+.chip.ativo{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 14px -6px rgba(234,88,12,.7)}
+.input,.select,.textarea{width:100%;padding:.8rem 1rem;border-radius:14px;border:2px solid var(--borda);background:var(--creme);transition:border .2s, box-shadow .2s;font-size:.97rem}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 4px rgba(249,115,22,.15);background:#fff}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23EA580C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.6rem}
+.busca{position:relative}
+.busca .icone{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--laranja)}
+.busca .input{padding-left:2.8rem}
+.resultado-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:1.3rem;color:var(--texto-2);font-weight:600}
+.resultado-info strong{color:var(--laranja-esc)}
+.limpar{color:var(--laranja-esc);font-weight:700;display:inline-flex;align-items:center;gap:.3rem}
+.limpar:hover{text-decoration:underline}
+@media (max-width:900px){.filtros-linha{grid-template-columns:1fr 1fr}.filtros-linha .busca-wrap{grid-column:1/-1}}
+@media (max-width:560px){.filtros-linha{grid-template-columns:1fr}.chip{padding:.55rem .85rem;font-size:.88rem}}
+
+/* ===== CARDS DE ANIMAIS ===== */
+.grid-pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem}
+.pet-card{background:#fff;border-radius:var(--raio-lg);overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--borda);display:flex;flex-direction:column;transition:transform .3s, box-shadow .3s;animation:entrar .5s both}
+.pet-card:hover{transform:translateY(-6px);box-shadow:var(--sombra-lg)}
+@keyframes entrar{from{opacity:0;transform:translateY(16px)}}
+.pet-foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--amarelo-claro);cursor:pointer}
+.pet-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pet-card:hover .pet-foto img{transform:scale(1.08)}
+.pet-foto::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(0,0,0,.28),transparent);pointer-events:none}
+.badge{position:absolute;top:.75rem;padding:.35rem .7rem;border-radius:999px;font-size:.75rem;font-weight:800;display:inline-flex;align-items:center;gap:.3rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge .icone{width:13px;height:13px}
+.badge-local{left:.75rem;background:rgba(255,255,255,.95);color:#9A3412;box-shadow:0 4px 10px -4px rgba(0,0,0,.25)}
+.badge-sexo{right:.75rem}
+.badge-sexo.m{background:var(--azul-claro);color:#1D4ED8}
+.badge-sexo.f{background:var(--rosa-claro);color:#BE185D}
+.badge-especie{position:absolute;left:.75rem;bottom:.75rem;z-index:2;background:var(--amarelo);color:#78350F;padding:.3rem .7rem;border-radius:999px;font-size:.75rem;font-weight:800}
+.pet-corpo{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+.pet-corpo h3{font-size:1.35rem;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.pet-corpo h3 small{font-family:var(--fonte-texto);font-weight:600;font-size:.92rem;color:var(--cinza)}
+.pet-local-linha{display:flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--texto-2);font-weight:600}
+.pet-local-linha .icone{width:15px;height:15px;color:var(--laranja)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{display:inline-flex;align-items:center;gap:.25rem;font-size:.74rem;font-weight:700;padding:.28rem .6rem;border-radius:999px}
+.tag .icone{width:12px;height:12px}
+.tag-saude{background:var(--verde-claro);color:#15803D}
+.tag-porte{background:var(--amarelo-claro);color:#92400E}
+.tag-docil{background:var(--laranja-claro);color:#C2410C}
+.resumo{color:var(--texto-2);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.pet-acoes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto;padding-top:.3rem}
+.pet-acoes .btn{padding:.7rem .6rem;font-size:.88rem;white-space:normal;text-align:center;line-height:1.2}
+.vazio{grid-column:1/-1;text-align:center;padding:3rem 1rem;background:#fff;border-radius:var(--raio-lg);border:2px dashed #FDE68A}
+.vazio .emoji{font-size:3rem}
+.vazio h3{margin:.5rem 0}
+.vazio p{color:var(--texto-2);margin-bottom:1rem}
+
+/* ===== LOCAIS PARCEIROS ===== */
+.grid-locais{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.local-card{background:#fff;border-radius:var(--raio-lg);overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--borda);display:flex;flex-direction:column;transition:transform .3s, box-shadow .3s}
+.local-card:hover{transform:translateY(-4px);box-shadow:var(--sombra-lg)}
+.local-topo{position:relative;padding:1.4rem 1.3rem 1.2rem;color:#fff;overflow:hidden;min-height:130px;display:flex;align-items:flex-end}
+.local-topo::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}
+.local-topo::after{content:"";position:absolute;right:50px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.1)}
+.local-topo .ic-grande{position:absolute;right:1.2rem;top:1.1rem;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center;z-index:1}
+.local-topo .ic-grande .icone{width:30px;height:30px}
+.local-topo .tipo{display:inline-block;background:rgba(255,255,255,.95);color:var(--texto);font-size:.72rem;font-weight:800;padding:.25rem .65rem;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.local-topo h3{font-size:1.3rem;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.15);padding-right:70px}
+.local-topo > div{position:relative;z-index:1}
+.local-corpo{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+.local-desc{color:var(--texto-2);font-size:.93rem}
+.info-lista{list-style:none;display:grid;gap:.6rem}
+.info-lista li{display:flex;gap:.65rem;align-items:flex-start;font-size:.92rem}
+.info-lista .icone{color:var(--laranja);margin-top:2px}
+.info-lista a{font-weight:700;color:var(--laranja-esc)}
+.info-lista a:hover{text-decoration:underline}
+.contador-local{display:flex;align-items:center;gap:.6rem;background:var(--amarelo-suave);border:1px dashed #FCD34D;border-radius:14px;padding:.65rem .85rem;font-weight:700;font-size:.92rem;color:#92400E}
+.contador-local .num{background:var(--grad);color:#fff;font-family:var(--fonte-titulo);font-weight:900;min-width:34px;height:34px;padding:0 .4rem;border-radius:10px;display:grid;place-items:center;font-size:1.05rem}
+.local-acoes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto}
+.local-acoes .btn{padding:.7rem .6rem;font-size:.86rem;white-space:normal;line-height:1.2;text-align:center}
+.local-acoes .full{grid-column:1/-1}
+
+/* ===== COMO FUNCIONA ===== */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;position:relative}
+.passo{background:#fff;border-radius:var(--raio-lg);padding:2rem 1.4rem 1.6rem;box-shadow:var(--sombra);border:1px solid var(--borda);position:relative;text-align:center;transition:transform .3s}
+.passo:hover{transform:translateY(-4px)}
+.passo .numero-passo{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;font-family:var(--fonte-titulo);font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(234,88,12,.6);border:4px solid #fff}
+.passo .ic{width:72px;height:72px;margin:0 auto 1rem;border-radius:22px;background:var(--amarelo-claro);color:var(--laranja-esc);display:grid;place-items:center;transform:rotate(-6deg)}
+.passo:nth-child(even) .ic{transform:rotate(6deg);background:var(--laranja-claro)}
+.passo .ic .icone{width:34px;height:34px}
+.passo h3{font-size:1.15rem;margin-bottom:.5rem}
+.passo p{color:var(--texto-2);font-size:.93rem}
+@media (max-width:980px){.passos{grid-template-columns:repeat(2,1fr);row-gap:2.4rem}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+.compromisso{margin-top:3rem;background:linear-gradient(135deg,#FFF7D6,#FFEDD5);border:2px solid #FDE68A;border-radius:var(--raio-lg);padding:1.8rem;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+.compromisso .mini-mascote{width:110px;height:110px;border-radius:50%;background:var(--grad);display:grid;place-items:end center;overflow:hidden}
+.compromisso .mini-mascote svg{width:100px}
+.compromisso h3{font-size:1.35rem;margin-bottom:.6rem}
+.compromisso ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem 1.2rem}
+.compromisso li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;color:var(--texto-2)}
+.compromisso li .icone{color:var(--laranja-esc);margin-top:3px}
+@media (max-width:700px){.compromisso{grid-template-columns:1fr;text-align:center}.compromisso .mini-mascote{margin:auto}.compromisso ul{grid-template-columns:1fr;text-align:left}}
+
+/* ===== CTA PARCEIRO ===== */
+.cta{padding:4.5rem 0}
+.cta-box{background:var(--grad);border-radius:32px;padding:3rem;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;position:relative;overflow:hidden;box-shadow:var(--sombra-lg)}
+.cta-box::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12);right:-80px;top:-120px}
+.cta-box h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:.8rem;position:relative}
+.cta-box p{opacity:.95;font-size:1.05rem;margin-bottom:1.5rem;position:relative;max-width:560px}
+.cta-box .botoes{display:flex;flex-wrap:wrap;gap:.7rem;position:relative}
+.cta-box .btn-branco{background:#fff;color:var(--laranja-esc)}
+.cta-box .btn-borda{border:2px solid rgba(255,255,255,.8);color:#fff}
+.cta-box .btn-borda:hover{background:rgba(255,255,255,.15)}
+.cta-mascote{position:relative;display:flex;justify-content:center}
+.cta-mascote svg{width:230px;max-width:100%;filter:drop-shadow(0 14px 18px rgba(120,53,15,.35))}
+@media (max-width:800px){.cta-box{grid-template-columns:1fr;padding:2rem;text-align:center}.cta-box .botoes{justify-content:center}.cta-box p{margin-inline:auto}.cta-mascote svg{width:170px}}
+
+/* ===== FOOTER ===== */
+footer{background:#1C1917;color:#E7E5E4;padding:4rem 0 1.5rem;position:relative}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--grad)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:2.2rem}
+footer h4{font-size:1.05rem;color:#fff;margin-bottom:1rem}
+footer .logo{color:#fff;margin-bottom:1rem}
+footer p,footer li{font-size:.92rem;color:#A8A29E}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer a:hover{color:var(--amarelo)}
+.academico{background:#292524;border-radius:var(--raio);padding:1rem 1.1rem;font-size:.9rem;display:grid;gap:.35rem;border:1px solid #44403C}
+.academico strong{color:#FDE68A}
+.aviso-gratis{margin-top:2.5rem;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#FDE68A;border-radius:var(--raio);padding:.95rem 1.2rem;display:flex;gap:.7rem;align-items:center;font-weight:600;font-size:.93rem}
+.rodape-final{border-top:1px solid #44403C;margin-top:2rem;padding-top:1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:.85rem;color:#78716C}
+.rodape-final button{color:#A8A29E;font-size:.85rem;text-decoration:underline}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* ===== MODAIS ===== */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(41,24,8,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.aberto{opacity:1;pointer-events:auto}
+.modal-caixa{background:#fff;border-radius:28px;width:min(940px,100%);max-height:calc(100vh - 2rem);overflow:auto;position:relative;transform:translateY(20px) scale(.97);transition:transform .3s;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.modal.aberto .modal-caixa{transform:none}
+.fechar{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--sombra);display:grid;place-items:center;z-index:5;transition:transform .2s}
+.fechar:hover{transform:rotate(90deg);background:var(--laranja-claro)}
+.detalhe-grid{display:grid;grid-template-columns:1fr 1fr}
+.detalhe-foto{position:relative;min-height:100%;background:var(--amarelo-claro)}
+.detalhe-foto img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.detalhe-foto .badge-sexo{top:1rem;right:auto;left:1rem}
+.detalhe-info{padding:2rem 2rem 1.8rem;display:flex;flex-direction:column;gap:1rem}
+.detalhe-info h2{font-size:2rem}
+.detalhe-info .sub{color:var(--cinza);font-weight:600;margin-top:-.6rem}
+.detalhe-info h4{font-size:1rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem}
+.detalhe-info h4 .icone{color:var(--laranja)}
+.historia{color:var(--texto-2);font-size:.96rem;white-space:pre-line}
+.convivencia{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.conv{border-radius:14px;padding:.6rem .4rem;text-align:center;font-size:.8rem;font-weight:700;display:grid;gap:.2rem;justify-items:center}
+.conv.sim{background:var(--verde-claro);color:#15803D}
+.conv.nao{background:#F5F5F4;color:#78716C}
+.conv .icone{width:20px;height:20px}
+.caixa-local{background:var(--amarelo-suave);border:2px solid #FDE68A;border-radius:20px;padding:1.1rem 1.2rem;display:grid;gap:.75rem}
+.caixa-local .nome-local{font-family:var(--fonte-titulo);font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.caixa-local .acoes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.caixa-local .acoes .btn{white-space:normal;line-height:1.2;text-align:center;padding:.7rem .5rem;font-size:.86rem}
+.caixa-local .acoes .full{grid-column:1/-1}
+@media (max-width:780px){
+  .detalhe-grid{grid-template-columns:1fr}
+  .detalhe-foto img{min-height:auto;aspect-ratio:4/3}
+  .detalhe-info{padding:1.4rem}
+  .detalhe-info h2{font-size:1.7rem}
+}
+
+/* Modal admin */
+.admin-topo{padding:1.6rem 1.8rem 0;display:flex;gap:1rem;align-items:center}
+.admin-topo .ic{width:54px;height:54px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.admin-topo h2{font-size:1.5rem}
+.admin-topo p{color:var(--cinza);font-size:.92rem}
+.abas{display:flex;gap:.4rem;padding:1.2rem 1.8rem 0;border-bottom:2px solid var(--borda);overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{padding:.75rem 1rem;font-weight:700;color:var(--cinza);border-bottom:3px solid transparent;margin-bottom:-2px;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;font-size:.93rem}
+.aba.ativa{color:var(--laranja-esc);border-color:var(--laranja)}
+.painel{display:none;padding:1.5rem 1.8rem 1.8rem}
+.painel.ativo{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.form-grid .full{grid-column:1/-1}
+.campo label{display:block;font-weight:700;font-size:.88rem;margin-bottom:.35rem}
+.campo label .opc{font-weight:500;color:var(--cinza)}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem}
+.check{position:relative}
+.check input{position:absolute;opacity:0}
+.check span{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border-radius:999px;border:2px solid var(--borda);background:var(--creme);font-weight:700;font-size:.86rem;cursor:pointer;transition:.2s}
+.check input:checked + span{background:var(--verde-claro);border-color:#86EFAC;color:#15803D}
+.check input:focus-visible + span{box-shadow:0 0 0 3px rgba(249,115,22,.35)}
+.upload{display:grid;grid-template-columns:140px 1fr;gap:1rem;align-items:center}
+.preview{width:140px;aspect-ratio:1;border-radius:18px;background:var(--amarelo-claro);border:2px dashed #FCD34D;display:grid;place-items:center;overflow:hidden;color:#B45309;font-size:.8rem;text-align:center;padding:.3rem}
+.preview img{width:100%;height:100%;object-fit:cover}
+.upload-opcoes{display:grid;gap:.6rem}
+.arquivo-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:14px;background:var(--laranja-claro);color:var(--laranja-esc);font-weight:700;cursor:pointer;border:2px dashed #FDBA74;justify-content:center}
+.arquivo-btn:hover{background:#FED7AA}
+.form-rodape{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--borda)}
+.dica{font-size:.82rem;color:var(--cinza);margin-top:.3rem}
+.lista-admin{display:grid;gap:.6rem;max-height:420px;overflow:auto;padding-right:.3rem}
+.item-admin{display:flex;align-items:center;gap:.8rem;padding:.6rem .7rem;border-radius:16px;border:1px solid var(--borda);background:var(--creme)}
+.item-admin img,.item-admin .ic-item{width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.item-admin .ic-item{display:grid;place-items:center;color:#fff}
+.item-admin .txt{flex:1;min-width:0}
+.item-admin .txt strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-admin .txt span{font-size:.82rem;color:var(--cinza);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-admin .acoes{display:flex;gap:.35rem}
+.btn-icone{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--borda);transition:.2s}
+.btn-icone:hover{background:var(--laranja-claro);color:var(--laranja-esc)}
+.btn-icone.del:hover{background:#FEE2E2;color:#B91C1C}
+.sub-titulo{display:flex;justify-content:space-between;align-items:center;margin:1.6rem 0 .8rem;gap:.6rem;flex-wrap:wrap}
+.sub-titulo h3{font-size:1.1rem}
+.dados-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.dado-card{border:1px solid var(--borda);border-radius:20px;padding:1.2rem;background:var(--creme);display:flex;flex-direction:column;gap:.6rem}
+.dado-card .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--amarelo-claro);color:var(--laranja-esc)}
+.dado-card h4{font-size:1rem}
+.dado-card p{font-size:.86rem;color:var(--texto-2);flex:1}
+.armazenamento{margin-top:1.2rem;font-size:.86rem;color:var(--cinza)}
+.barra{height:8px;border-radius:99px;background:var(--borda);overflow:hidden;margin-top:.4rem}
+.barra div{height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.editando-aviso{display:none;background:var(--azul-claro);color:#1D4ED8;padding:.6rem .9rem;border-radius:12px;font-weight:700;font-size:.88rem;margin-bottom:1rem;align-items:center;justify-content:space-between;gap:.5rem}
+.editando-aviso.ativo{display:flex}
+@media (max-width:640px){
+  .form-grid{grid-template-columns:1fr}
+  .upload{grid-template-columns:1fr}
+  .preview{width:100%;aspect-ratio:16/9}
+  .dados-grid{grid-template-columns:1fr}
+  .admin-topo,.painel{padding-left:1.1rem;padding-right:1.1rem}
+  .abas{padding-left:1.1rem;padding-right:1.1rem}
+}
+
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,120px);background:var(--texto);color:#fff;padding:.85rem 1.3rem;border-radius:999px;font-weight:600;z-index:200;display:flex;align-items:center;gap:.6rem;box-shadow:var(--sombra-lg);transition:transform .35s cubic-bezier(.2,.9,.3,1.3);max-width:92%}
+.toast.ativo{transform:translate(-50%,0)}
+.toast .icone{color:var(--amarelo)}
+
+/* Revelar ao rolar */
+.revelar{opacity:0;transform:translateY(28px);transition:opacity .7s, transform .7s}
+.revelar.visivel{opacity:1;transform:none}
+
+/* Voltar ao topo */
+.topo-btn{position:fixed;right:1.2rem;bottom:1.2rem;width:50px;height:50px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:var(--sombra-lg);z-index:40;opacity:0;transform:scale(.6);pointer-events:none;transition:.3s}
+.topo-btn.ativo{opacity:1;transform:none;pointer-events:auto}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo" aria-label="Conexão Patinhas PG - início">
+      <span class="logo-mascote" data-mascote="mini"></span>
+      <span>Conexão Patinhas <span class="pg">PG</span><small>Rede de Adoção Solidária</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#adotar">Quero Adotar</a></li>
+        <li><a href="#locais">Locais Parceiros</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#" data-abrir-admin>Cadastrar Animal/Parceiro</a></li>
+      </ul>
+    </nav>
+    <div class="nav-acoes">
+      <button class="btn btn-primario btn-sm" data-abrir-admin>
+        <i data-lucide="heart-handshake" class="icone"></i><span class="btn-txt">Área do Parceiro</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <i data-lucide="menu" class="icone"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HERO ===================== -->
+<section class="hero bg-patinhas" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-texto">
+      <span class="tag-topo"><span class="ponto"></span>Projeto de Extensão Universitária • UEPG • Bem-Estar Animal</span>
+      <h1>Encontre seu <span class="destaque">novo melhor amigo</span> nos pet shops, clínicas e abrigos de <span class="sublinhado">Ponta Grossa<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 50 2 100 10 T 197 8" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">A <strong>Conexão Patinhas PG</strong> reúne em um só lugar os animais que aguardam adoção em diversos locais parceiros da cidade. Escolha pelo site, fale direto com quem cuida dele e dê um lar cheio de amor — de forma <strong>gratuita e responsável</strong>.</p>
+      <div class="hero-ctas">
+        <a href="#adotar" class="btn btn-primario"><i data-lucide="paw-print" class="icone"></i>Ver Animais para Adoção</a>
+        <a href="#locais" class="btn btn-secundario"><i data-lucide="map-pinned" class="icone"></i>Conhecer Locais Parceiros</a>
+      </div>
+      <div class="hero-confianca">
+        <span><i data-lucide="badge-check" class="icone"></i>Vacinados e vermifugados</span>
+        <span><i data-lucide="shield-check" class="icone"></i>Locais verificados</span>
+        <span><i data-lucide="heart" class="icone"></i>100% gratuito</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-blob"></div>
+      <div class="balao">Au au! Me ajuda a achar um lar? 🐾</div>
+      <div class="foto-bolha b1"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=400&q=80" alt="" onerror="this.onerror=null;this.src=imagemReserva('gato')"></div>
+      <div class="foto-bolha b2"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=400&q=80" alt="" onerror="this.onerror=null;this.src=imagemReserva('cao')"></div>
+      <div class="hero-mascote" data-mascote="grande"></div>
+      <div class="card-flutuante cf1"><div class="ic"><i data-lucide="paw-print" class="icone"></i></div><div><strong id="heroQtdAnimais">+10</strong><span>Animais esperando um lar</span></div></div>
+      <div class="card-flutuante cf2"><div class="ic"><i data-lucide="store" class="icone"></i></div><div><strong id="heroQtdLocais">5</strong><span>Locais parceiros em PG</span></div></div>
+      <div class="card-flutuante cf3"><div class="ic"><i data-lucide="heart-handshake" class="icone"></i></div><div><strong>100%</strong><span>Adoção responsável</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NÚMEROS ===================== -->
+<div class="numeros">
+  <div class="container numeros-grid">
+    <div class="numero revelar"><div class="ic"><i data-lucide="dog" class="icone"></i></div><div><strong data-contar="caes">0</strong><span>Cães disponíveis</span></div></div>
+    <div class="numero revelar"><div class="ic"><i data-lucide="cat" class="icone"></i></div><div><strong data-contar="gatos">0</strong><span>Gatos disponíveis</span></div></div>
+    <div class="numero revelar"><div class="ic"><i data-lucide="map-pin" class="icone"></i></div><div><strong data-contar="locais">0</strong><span>Pontos de adoção</span></div></div>
+    <div class="numero revelar"><div class="ic"><i data-lucide="hand-heart" class="icone"></i></div><div><strong>R$ 0</strong><span>Custo para adotar</span></div></div>
+  </div>
+</div>
+
+<!-- ===================== QUERO ADOTAR ===================== -->
+<section id="adotar">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="selo"><i data-lucide="search-check" class="icone"></i>Vitrine da adoção</span>
+      <h2>Quero Adotar 🧡</h2>
+      <p>Use os filtros para encontrar o companheiro ideal. Cada animal mostra o local onde está, e o botão de WhatsApp fala direto com o responsável daquele local.</p>
+    </div>
+
+    <div class="filtros revelar" role="search">
+      <div>
+        <span class="campo-rotulo">Espécie</span>
+        <div class="chips" id="filtroEspecie">
+          <button class="chip ativo" data-valor="todos">🐾 Todos</button>
+          <button class="chip" data-valor="cao">🐶 Cachorros</button>
+          <button class="chip" data-valor="gato">🐱 Gatos</button>
+        </div>
+      </div>
+      <div class="filtros-linha">
+        <div class="busca-wrap">
+          <label class="campo-rotulo" for="filtroLocal">Local / Parceiro</label>
+          <select class="select" id="filtroLocal"></select>
+        </div>
+        <div>
+          <label class="campo-rotulo" for="filtroIdade">Idade</label>
+          <select class="select" id="filtroIdade">
+            <option value="todos">Todas as idades</option>
+            <option value="filhote">Filhote</option>
+            <option value="adulto">Adulto</option>
+          </select>
+        </div>
+        <div>
+          <label class="campo-rotulo" for="filtroPorte">Porte</label>
+          <select class="select" id="filtroPorte">
+            <option value="todos">Todos os portes</option>
+            <option value="Pequeno">Pequeno</option>
+            <option value="Médio">Médio</option>
+            <option value="Grande">Grande</option>
+          </select>
+        </div>
+      </div>
+      <div class="busca">
+        <label class="sr-only" for="filtroBusca">Buscar</label>
+        <i data-lucide="search" class="icone"></i>
+        <input class="input" id="filtroBusca" type="search" placeholder="Buscar por nome ou característica (ex.: dócil, laranja, brincalhão...)">
+      </div>
+    </div>
+
+    <div class="resultado-info">
+      <span id="resultadoTexto">Carregando...</span>
+      <button class="limpar" id="limparFiltros"><i data-lucide="rotate-ccw" class="icone"></i>Limpar filtros</button>
+    </div>
+
+    <div class="grid-pets" id="gridPets" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== LOCAIS ===================== -->
+<section class="secao-branca bg-patinhas" id="locais">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="selo"><i data-lucide="map-pinned" class="icone"></i>Rede de parceiros</span>
+      <h2>Locais e Parceiros de Adoção em Ponta Grossa</h2>
+      <p>Pet shops, clínicas, ONGs e o centro municipal que acolhem animais e ajudam a encontrar famílias responsáveis. Visite, ligue ou chame no WhatsApp!</p>
+    </div>
+    <div class="grid-locais" id="gridLocais"></div>
+  </div>
+</section>
+
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section id="como-funciona">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="selo"><i data-lucide="list-checks" class="icone"></i>Passo a passo</span>
+      <h2>Como funciona a adoção responsável</h2>
+      <p>Adotar é um compromisso de amor para toda a vida do animal. Veja como é simples dar o primeiro passo.</p>
+    </div>
+    <div class="passos">
+      <div class="passo revelar"><span class="numero-passo">1</span><div class="ic"><i data-lucide="mouse-pointer-click" class="icone"></i></div><h3>Escolha pelo site</h3><p>Veja os animais disponíveis nos diversos locais parceiros e use os filtros para achar o seu par ideal.</p></div>
+      <div class="passo revelar"><span class="numero-passo">2</span><div class="ic"><i data-lucide="message-circle-heart" class="icone"></i></div><h3>Entre em contato ou visite</h3><p>Fale pelo WhatsApp direto com o local onde o pet está ou vá conhecê-lo pessoalmente no endereço indicado.</p></div>
+      <div class="passo revelar"><span class="numero-passo">3</span><div class="ic"><i data-lucide="file-signature" class="icone"></i></div><h3>Entrevista e termo</h3><p>Converse com o responsável sobre os cuidados necessários e assine o termo de adoção responsável.</p></div>
+      <div class="passo revelar"><span class="numero-passo">4</span><div class="ic"><i data-lucide="house-heart" class="icone"></i></div><h3>Novo lar!</h3><p>Leve seu novo amigo para casa com todo o suporte do local parceiro e muito carinho da família.</p></div>
+    </div>
+
+    <div class="compromisso revelar">
+      <div class="mini-mascote" data-mascote="mini-grande"></div>
+      <div>
+        <h3>Antes de adotar, combine com a família:</h3>
+        <ul>
+          <li><i data-lucide="check-circle-2" class="icone"></i>Todos em casa estão de acordo com a adoção?</li>
+          <li><i data-lucide="check-circle-2" class="icone"></i>Há espaço seguro, com telas e portões fechados?</li>
+          <li><i data-lucide="check-circle-2" class="icone"></i>Cabe no orçamento ração, vacinas e veterinário?</li>
+          <li><i data-lucide="check-circle-2" class="icone"></i>Você terá tempo para passeios, brincadeiras e carinho?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta" id="parceiro">
+  <div class="container">
+    <div class="cta-box revelar">
+      <div>
+        <h2>Tem um pet shop, clínica ou é protetor(a) em PG?</h2>
+        <p>Torne-se um Ponto Parceiro da Conexão Patinhas PG e divulgue gratuitamente os animais que estão sob seus cuidados. Nossa equipe de extensão visita, fotografa e cadastra tudo para você.</p>
+        <div class="botoes">
+          <button class="btn btn-branco" data-abrir-admin="locais"><i data-lucide="store" class="icone"></i>Quero ser um Ponto Parceiro</button>
+          <button class="btn btn-borda" data-abrir-admin="animal"><i data-lucide="plus-circle" class="icone"></i>Cadastrar Animal</button>
+        </div>
+      </div>
+      <div class="cta-mascote" data-mascote="grande"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="logo"><span class="logo-mascote" data-mascote="mini"></span><span>Conexão Patinhas <span class="pg" style="color:var(--amarelo)">PG</span><small style="color:#FDBA74">Rede de Adoção Solidária</small></span></a>
+        <p>Plataforma desenvolvida como Projeto de Extensão Universitária para conectar animais acolhidos em locais parceiros de Ponta Grossa - PR a famílias responsáveis.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#adotar">Quero Adotar</a></li>
+          <li><a href="#locais">Locais Parceiros</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#" data-abrir-admin>Área do Parceiro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Parceiros</h4>
+        <ul id="footerLocais"></ul>
+      </div>
+      <div>
+        <h4>Projeto de Extensão</h4>
+        <div class="academico">
+          <span><strong>Universidade:</strong> Universidade Estadual de Ponta Grossa – UEPG</span>
+          <span><strong>Curso:</strong> [Nome do Curso]</span>
+          <span><strong>Ano:</strong> 2026</span>
+          <span><strong>Alunos responsáveis:</strong> [Nome do(a) Aluno(a) 1], [Nome do(a) Aluno(a) 2]</span>
+          <span><strong>Orientação:</strong> [Prof(a). Orientador(a)]</span>
+        </div>
+      </div>
+    </div>
+    <div class="aviso-gratis"><i data-lucide="info" class="icone"></i>Esta plataforma <u>não comercializa animais</u>. Todas as adoções são 100% gratuitas, solidárias e mediadas pelos locais parceiros, com termo de adoção responsável.</div>
+    <div class="rodape-final">
+      <span>© 2026 Conexão Patinhas PG • Ponta Grossa - PR • Feito com 🧡 por estudantes da UEPG</span>
+      <button data-abrir-admin="dados">Exportar / Resetar dados</button>
+    </div>
+  </div>
+</footer>
+
+<button class="topo-btn" id="topoBtn" aria-label="Voltar ao topo"><i data-lucide="arrow-up" class="icone"></i></button>
+
+<!-- ===================== MODAL DETALHES ===================== -->
+<div class="modal" id="modalDetalhe" role="dialog" aria-modal="true" aria-labelledby="detalheNome">
+  <div class="modal-caixa">
+    <button class="fechar" data-fechar aria-label="Fechar"><i data-lucide="x" class="icone"></i></button>
+    <div id="detalheConteudo"></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL ADMIN ===================== -->
+<div class="modal" id="modalAdmin" role="dialog" aria-modal="true" aria-labelledby="adminTitulo">
+  <div class="modal-caixa">
+    <button class="fechar" data-fechar aria-label="Fechar"><i data-lucide="x" class="icone"></i></button>
+    <div class="admin-topo">
+      <div class="ic"><i data-lucide="clipboard-plus" class="icone"></i></div>
+      <div>
+        <h2 id="adminTitulo">Área do Parceiro</h2>
+        <p>Cadastre animais e locais. Os dados ficam salvos neste navegador.</p>
+      </div>
+    </div>
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-aba="animal" role="tab"><i data-lucide="paw-print" class="icone"></i>Animal</button>
+      <button class="aba" data-aba="locais" role="tab"><i data-lucide="store" class="icone"></i>Locais</button>
+      <button class="aba" data-aba="gerenciar" role="tab"><i data-lucide="list" class="icone"></i>Gerenciar animais</button>
+      <button class="aba" data-aba="dados" role="tab"><i data-lucide="database" class="icone"></i>Exportar / Resetar</button>
+    </div>
+
+    <!-- Painel: cadastro de animal -->
+    <div class="painel ativo" data-painel="animal">
+      <div class="editando-aviso" id="avisoEditAnimal"><span>✏️ Editando: <b id="nomeEditAnimal"></b></span><button class="btn btn-sm btn-fantasma" type="button" id="cancelarEditAnimal">Cancelar edição</button></div>
+      <form id="formAnimal" autocomplete="off">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="campo full">
+            <label>Foto do animal</label>
+            <div class="upload">
+              <div class="preview" id="previewFoto">Pré-visualização da foto</div>
+              <div class="upload-opcoes">
+                <label class="arquivo-btn"><i data-lucide="camera" class="icone"></i>Enviar foto do celular/computador<input type="file" accept="image/*" id="inputFotoArquivo" hidden></label>
+                <input class="input" name="fotoUrl" id="inputFotoUrl" type="url" placeholder="...ou cole o link (URL) de uma imagem">
+                <p class="dica">A foto enviada é reduzida automaticamente para economizar espaço.</p>
+              </div>
+            </div>
+          </div>
+          <div class="campo"><label for="aNome">Nome *</label><input class="input" id="aNome" name="nome" required maxlength="40" placeholder="Ex.: Mingau"></div>
+          <div class="campo"><label for="aIdade">Idade aproximada *</label><input class="input" id="aIdade" name="idade" required maxlength="30" placeholder="Ex.: 3 meses, 2 anos"></div>
+          <div class="campo"><label for="aEspecie">Espécie *</label><select class="select" id="aEspecie" name="especie"><option value="gato">Gato</option><option value="cao">Cachorro</option></select></div>
+          <div class="campo"><label for="aSexo">Sexo *</label><select class="select" id="aSexo" name="sexo"><option value="M">Macho ♂</option><option value="F">Fêmea ♀</option></select></div>
+          <div class="campo"><label for="aFaixa">Faixa etária *</label><select class="select" id="aFaixa" name="faixa"><option value="filhote">Filhote</option><option value="adulto">Adulto</option></select></div>
+          <div class="campo"><label for="aPorte">Porte *</label><select class="select" id="aPorte" name="porte"><option>Pequeno</option><option>Médio</option><option>Grande</option></select></div>
+          <div class="campo full"><label for="aLocal">Local / Parceiro onde está *</label><select class="select" id="aLocal" name="localId" required></select><p class="dica">O local não está na lista? Cadastre-o na aba <b>Locais</b>.</p></div>
+          <div class="campo full">
+            <label>Saúde e temperamento</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="vacinado"><span>💉 Vacinado</span></label>
+              <label class="check"><input type="checkbox" name="vermifugado"><span>💊 Vermifugado</span></label>
+              <label class="check"><input type="checkbox" name="castrado"><span>✂️ Castrado</span></label>
+              <label class="check"><input type="checkbox" name="microchip"><span>📡 Microchipado</span></label>
+              <label class="check"><input type="checkbox" name="docil"><span>🥰 Dócil</span></label>
+            </div>
+          </div>
+          <div class="campo full">
+            <label>Convivência</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="criancas"><span>👶 Bom com crianças</span></label>
+              <label class="check"><input type="checkbox" name="outrosAnimais"><span>🐾 Bom com outros animais</span></label>
+              <label class="check"><input type="checkbox" name="apartamento"><span>🏢 Vive bem em apartamento</span></label>
+            </div>
+          </div>
+          <div class="campo full"><label for="aResumo">Resumo da personalidade * <span class="opc">(aparece no card)</span></label><input class="input" id="aResumo" name="resumo" required maxlength="140" placeholder="Ex.: Brincalhão, adora colo e bolinhas de papel."></div>
+          <div class="campo full"><label for="aHistoria">História completa <span class="opc">(aparece no pop-up)</span></label><textarea class="textarea" id="aHistoria" name="historia" rows="4" placeholder="Como ele foi resgatado, do que gosta, cuidados especiais..."></textarea></div>
+        </div>
+        <div class="form-rodape">
+          <button type="reset" class="btn btn-fantasma btn-sm" id="limparFormAnimal"><i data-lucide="eraser" class="icone"></i>Limpar</button>
+          <button type="submit" class="btn btn-primario btn-sm" id="btnSalvarAnimal"><i data-lucide="save" class="icone"></i>Salvar animal</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Painel: locais -->
+    <div class="painel" data-painel="locais">
+      <div class="editando-aviso" id="avisoEditLocal"><span>✏️ Editando: <b id="nomeEditLocal"></b></span><button class="btn btn-sm btn-fantasma" type="button" id="cancelarEditLocal">Cancelar edição</button></div>
+      <form id="formLocal" autocomplete="off">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="campo"><label for="lNome">Nome do local *</label><input class="input" id="lNome" name="nome" required maxlength="70" placeholder="Ex.: Pet Shop Amigo Fiel"></div>
+          <div class="campo"><label for="lTipo">Tipo *</label>
+            <select class="select" id="lTipo" name="tipo">
+              <option value="petshop">Pet Shop / Agropecuária</option>
+              <option value="clinica">Clínica Veterinária</option>
+              <option value="ong">ONG / Protetores</option>
+              <option value="feira">Loja com Feiras de Adoção</option>
+              <option value="publico">Órgão Público / Abrigo</option>
+            </select>
+          </div>
+          <div class="campo full"><label for="lDesc">Descrição curta</label><input class="input" id="lDesc" name="descricao" maxlength="160" placeholder="Ex.: Foco em gatinhos resgatados disponíveis na loja."></div>
+          <div class="campo full"><label for="lEndereco">Endereço (rua, número) *</label><input class="input" id="lEndereco" name="endereco" required maxlength="140" placeholder="Ex.: Rua XV de Novembro, 100"></div>
+          <div class="campo"><label for="lBairro">Bairro</label><input class="input" id="lBairro" name="bairro" maxlength="60" placeholder="Ex.: Centro"></div>
+          <div class="campo"><label for="lHorario">Horário de atendimento</label><input class="input" id="lHorario" name="horario" maxlength="100" placeholder="Ex.: Seg a Sex 8h–18h · Sáb 8h–12h"></div>
+          <div class="campo"><label for="lTelefone">Telefone fixo</label><input class="input" id="lTelefone" name="telefone" maxlength="40" placeholder="(42) 3000-0000"></div>
+          <div class="campo"><label for="lWhats">WhatsApp</label><input class="input" id="lWhats" name="whatsapp" maxlength="25" placeholder="(42) 99999-9999"></div>
+          <div class="campo full"><label for="lSite">Site / Instagram / Linktree <span class="opc">(opcional)</span></label><input class="input" id="lSite" name="site" maxlength="120" placeholder="Ex.: linktr.ee/seulocal"></div>
+          <div class="campo full">
+            <label class="check" style="display:inline-block"><input type="checkbox" name="semEnderecoFixo"><span>📍 Não possui endereço fixo (ex.: rede de lares temporários) — ocultar botão de mapa</span></label>
+          </div>
+        </div>
+        <div class="form-rodape">
+          <button type="reset" class="btn btn-fantasma btn-sm" id="limparFormLocal"><i data-lucide="eraser" class="icone"></i>Limpar</button>
+          <button type="submit" class="btn btn-primario btn-sm" id="btnSalvarLocal"><i data-lucide="save" class="icone"></i>Salvar local</button>
+        </div>
+      </form>
+      <div class="sub-titulo"><h3>Locais cadastrados</h3></div>
+      <div class="lista-admin" id="listaLocaisAdmin"></div>
+    </div>
+
+    <!-- Painel: gerenciar animais -->
+    <div class="painel" data-painel="gerenciar">
+      <div class="sub-titulo" style="margin-top:0"><h3>Animais cadastrados (<span id="qtdAdmin">0</span>)</h3><button class="btn btn-sm btn-primario" data-ir-aba="animal"><i data-lucide="plus" class="icone"></i>Novo animal</button></div>
+      <div class="lista-admin" id="listaAnimaisAdmin"></div>
+    </div>
+
+    <!-- Painel: dados -->
+    <div class="painel" data-painel="dados">
+      <div class="dados-grid">
+        <div class="dado-card">
+          <div class="ic"><i data-lucide="download" class="icone"></i></div>
+          <h4>Exportar backup</h4>
+          <p>Baixa um arquivo .json com todos os animais e locais. Use para guardar ou levar para outro computador.</p>
+          <button class="btn btn-sm btn-primario" id="btnExportar"><i data-lucide="download" class="icone"></i>Exportar</button>
+        </div>
+        <div class="dado-card">
+          <div class="ic"><i data-lucide="upload" class="icone"></i></div>
+          <h4>Importar backup</h4>
+          <p>Carrega um arquivo .json exportado anteriormente e substitui os dados atuais.</p>
+          <label class="btn btn-sm btn-secundario" style="cursor:pointer"><i data-lucide="upload" class="icone"></i>Importar<input type="file" accept="application/json,.json" id="inputImportar" hidden></label>
+        </div>
+        <div class="dado-card">
+          <div class="ic" style="background:#FEE2E2;color:#B91C1C"><i data-lucide="rotate-ccw" class="icone"></i></div>
+          <h4>Resetar dados</h4>
+          <p>Apaga tudo o que foi cadastrado neste navegador e volta aos dados iniciais do site.</p>
+          <button class="btn btn-sm btn-perigo" id="btnResetar"><i data-lucide="trash-2" class="icone"></i>Resetar</button>
+        </div>
+      </div>
+      <div class="armazenamento">
+        <span id="txtArmazenamento">Espaço usado no navegador: —</span>
+        <div class="barra"><div id="barraArmazenamento" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><i data-lucide="sparkles" class="icone"></i><span id="toastTexto"></span></div>
+
+<script>
+/* ==========================================================
+   CONEXÃO PATINHAS PG — lógica da aplicação (JS puro)
+   ========================================================== */
+
+const CHAVE_STORAGE = 'conexaoPatinhasPG_v1';
+
+/* ---------- Locais reais de Ponta Grossa ---------- */
+const LOCAIS_PADRAO = [
+  {
+    id: 'agromathias',
+    nome: 'AgroMathias',
+    tipo: 'petshop',
+    descricao: 'Agropecuária e pet shop com foco nos gatinhos disponíveis para adoção direto na loja.',
+    endereco: 'Av. Visconde de Taunay, 1575',
+    bairro: 'Ronda',
+    horario: 'Seg a Sex: 8h às 18h30 · Sáb: 8h às 13h',
+    telefone: '(42) 3027-4027',
+    whatsapp: '(42) 99981-6666',
+    site: '',
+    semEnderecoFixo: false
+  },
+  {
+    id: 'clinicao',
+    nome: 'Clinicão – Clínica Veterinária',
+    tipo: 'clinica',
+    descricao: 'Clínica veterinária com cães e gatos para adoção já vacinados e microchipados.',
+    endereco: 'Rua Afonso Celso, 1885',
+    bairro: 'Uvaranas',
+    horario: 'Seg a Sex: 8h às 19h · Sáb: 8h às 12h',
+    telefone: '(42) 99972-5056',
+    whatsapp: '(42) 99972-5056',
+    site: '',
+    semEnderecoFixo: false
+  },
+  {
+    id: 'sosbichos',
+    nome: 'ONG SOS Bichos Ponta Grossa',
+    tipo: 'ong',
+    descricao: 'Cães de pequeno, médio e grande porte e gatos em lares temporários, apresentados em feiras de adoção.',
+    endereco: 'Rede de Lares Temporários e Feiras de Adoção',
+    bairro: 'Diversos bairros',
+    horario: 'Atendimento pelo WhatsApp · Feiras de adoção periódicas',
+    telefone: '',
+    whatsapp: '(42) 98809-5666',
+    site: 'linktr.ee/sosbichos',
+    semEnderecoFixo: true
+  },
+  {
+    id: 'cobasi',
+    nome: 'Cobasi Ponta Grossa (Cobasi Cuida)',
+    tipo: 'feira',
+    descricao: 'Ponto de apoio do programa Cobasi Cuida, com feiras de adoção realizadas junto às ONGs locais.',
+    endereco: 'Av. Ernesto Vilela, 800',
+    bairro: 'Nova Rússia',
+    horario: 'Loja: Seg a Sáb 9h às 21h · Dom 9h às 20h (consulte a agenda das feiras)',
+    telefone: '(42) 3122-5100',
+    whatsapp: '',
+    site: '',
+    semEnderecoFixo: false
+  },
+  {
+    id: 'crar',
+    nome: 'CRAR – Centro de Referência para Animais em Risco',
+    tipo: 'publico',
+    descricao: 'Centro da Prefeitura de Ponta Grossa com cães e gatos resgatados, castrados e microchipados.',
+    endereco: 'Rua Dr. Washington Subtil Chueire, s/n (fundos da UTFPR)',
+    bairro: 'Jardim Carvalho',
+    horario: 'Seg a Sex: 8h às 17h (visitas preferencialmente com agendamento)',
+    telefone: '(42) 3220-1000 (Ramal 4072)',
+    whatsapp: '(42) 99819-0631',
+    site: '',
+    semEnderecoFixo: false
+  }
+];
+
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
+
+/* ---------- Animais de exemplo ---------- */
+const ANIMAIS_PADRAO = [
+  { id:'a1', nome:'Mingau', especie:'gato', sexo:'M', idade:'3 meses', faixa:'filhote', porte:'Pequeno', localId:'agromathias',
+    foto:U('photo-1574158622682-e40e69881006'), vacinado:true, vermifugado:true, castrado:false, microchip:false, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:true,
+    resumo:'Curioso e carinhoso, adora brincar com bolinhas de papel e dormir no colo.',
+    historia:'Mingau foi encontrado com seus irmãos em uma caixa perto da loja e desde então é o xodó da equipe da AgroMathias.\n\nÉ muito sociável, ronrona alto e se adapta bem a apartamentos. Ideal para famílias com crianças que saibam respeitar o espaço de um filhote. Será castrado pelo adotante ao completar a idade indicada pelo veterinário.' },
+  { id:'a2', nome:'Pipoca', especie:'gato', sexo:'F', idade:'4 meses', faixa:'filhote', porte:'Pequeno', localId:'agromathias',
+    foto:U('photo-1592194996308-7b43878e84a6'), vacinado:true, vermifugado:true, castrado:false, microchip:false, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:true,
+    resumo:'Elétrica e engraçada, pula atrás de tudo que se mexe. Uma alegria em forma de gatinha!',
+    historia:'Pipoca é a mais agitada da ninhada: corre pela loja, escala arranhadores e depois desaba para cochilar ao sol.\n\nConvive muito bem com outros gatos e precisa de um lar com telas nas janelas. Perfeita para quem quer uma companheira divertida.' },
+  { id:'a3', nome:'Frajola', especie:'gato', sexo:'M', idade:'2 anos', faixa:'adulto', porte:'Médio', localId:'agromathias',
+    foto:U('photo-1514888286974-6c03e2ca1dba'), vacinado:true, vermifugado:true, castrado:true, microchip:false, docil:true,
+    criancas:true, outrosAnimais:false, apartamento:true,
+    resumo:'Tranquilo e elegante, gosta de rotina, sachês e de observar a janela.',
+    historia:'Frajola foi resgatado adulto e já é castrado. É um gato calmo, que prefere ser o único pet da casa.\n\nGosta de carinho na cabeça e de um cantinho quentinho para dormir. Ótimo para pessoas que trabalham fora e buscam um companheiro independente.' },
+  { id:'a4', nome:'Thor', especie:'cao', sexo:'M', idade:'3 anos', faixa:'adulto', porte:'Grande', localId:'clinicao',
+    foto:U('photo-1561037404-61cd46aa615b'), vacinado:true, vermifugado:true, castrado:true, microchip:true, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:false,
+    resumo:'Grandalhão de coração mole, adora passeios longos e é super obediente.',
+    historia:'Thor chegou à Clinicão após ser resgatado em uma rodovia. Foi tratado, vacinado, castrado e microchipado pela equipe.\n\nÉ muito leal, já sabe comandos básicos (senta, deita, fica) e precisa de quintal e passeios diários para gastar energia.' },
+  { id:'a5', nome:'Luna', especie:'gato', sexo:'F', idade:'1 ano', faixa:'adulto', porte:'Pequeno', localId:'clinicao',
+    foto:U('photo-1573865526739-10659fec78a5'), vacinado:true, vermifugado:true, castrado:true, microchip:true, docil:true,
+    criancas:false, outrosAnimais:true, apartamento:true,
+    resumo:'Doce e um pouquinho tímida, se entrega ao carinho depois que pega confiança.',
+    historia:'Luna se recuperou de uma infecção respiratória na clínica e hoje está 100% saudável, castrada e microchipada.\n\nPrefere ambientes calmos, sem muita agitação. Com paciência, vira uma gatinha grudada no tutor.' },
+  { id:'a6', nome:'Caramelo', especie:'cao', sexo:'M', idade:'4 anos', faixa:'adulto', porte:'Médio', localId:'sosbichos',
+    foto:U('photo-1543466835-00a7907e9de1'), vacinado:true, vermifugado:true, castrado:true, microchip:false, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:true,
+    resumo:'O típico vira-lata caramelo: simpático, brincalhão e amigo de todo mundo.',
+    historia:'Caramelo vive em um lar temporário da ONG SOS Bichos e é presença garantida nas feiras de adoção, onde conquista todo mundo.\n\nÉ castrado, vacinado e se dá bem com crianças, cães e até gatos. Um companheiro para todas as horas!' },
+  { id:'a7', nome:'Mel', especie:'cao', sexo:'F', idade:'2 meses', faixa:'filhote', porte:'Médio', localId:'sosbichos',
+    foto:U('photo-1552053831-71594a27632d'), vacinado:true, vermifugado:true, castrado:false, microchip:false, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:false,
+    resumo:'Filhotinha dengosa e cheia de energia, adora morder brinquedos e ganhar carinho na barriga.',
+    historia:'Mel foi resgatada com a mãe e os irmãos e está crescendo em um lar temporário da ONG.\n\nDeve atingir porte médio. Já recebeu a primeira dose da vacina e o adotante se compromete a completar o protocolo e a castração na idade certa.' },
+  { id:'a8', nome:'Nina', especie:'cao', sexo:'F', idade:'5 anos', faixa:'adulto', porte:'Pequeno', localId:'cobasi',
+    foto:U('photo-1517849845537-4d257902454a'), vacinado:true, vermifugado:true, castrado:true, microchip:false, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:true,
+    resumo:'Pequena, calma e companheira. Perfeita para apartamento e para quem busca uma amiga tranquila.',
+    historia:'Nina participa das feiras de adoção realizadas na Cobasi Ponta Grossa pelas ONGs parceiras do programa Cobasi Cuida.\n\nAdora deitar no sofá, passeios curtos e muito colo. Ótima opção para idosos ou famílias com rotina mais calma.' },
+  { id:'a9', nome:'Zeus', especie:'cao', sexo:'M', idade:'6 anos', faixa:'adulto', porte:'Grande', localId:'crar',
+    foto:U('photo-1587300003388-59208cc962cb'), vacinado:true, vermifugado:true, castrado:true, microchip:true, docil:true,
+    criancas:true, outrosAnimais:false, apartamento:false,
+    resumo:'Sereno e protetor, só quer uma família para chamar de sua depois de anos nas ruas.',
+    historia:'Zeus foi resgatado pelo CRAR em situação de risco. Hoje está saudável, castrado e microchipado, à espera de uma segunda chance.\n\nCães adultos costumam ser esquecidos na adoção, mas são extremamente gratos e já têm personalidade definida. Ideal para casa com quintal.' },
+  { id:'a10', nome:'Amora', especie:'gato', sexo:'F', idade:'8 meses', faixa:'filhote', porte:'Pequeno', localId:'crar',
+    foto:U('photo-1495360010541-f48722b34f7d'), vacinado:true, vermifugado:true, castrado:true, microchip:true, docil:true,
+    criancas:true, outrosAnimais:true, apartamento:true,
+    resumo:'Gatinha laranjinha, brincalhona e muito falante — conversa com miados o dia todo.',
+    historia:'Amora foi resgatada ainda bebê e cresceu sob os cuidados do CRAR, onde já foi castrada e microchipada.\n\nÉ extremamente sociável com pessoas e outros gatos. Vai alegrar qualquer lar com seu jeitinho tagarela.' }
+];
+
+/* ---------- Configurações dos tipos de local ---------- */
+const TIPOS = {
+  petshop: { rotulo:'Pet Shop / Agro', icone:'store',            grad:'linear-gradient(135deg,#F59E0B,#EA580C)' },
+  clinica: { rotulo:'Clínica Veterinária', icone:'stethoscope',  grad:'linear-gradient(135deg,#FB923C,#DC2626)' },
+  ong:     { rotulo:'ONG / Protetores', icone:'heart-handshake', grad:'linear-gradient(135deg,#FBBF24,#F97316)' },
+  feira:   { rotulo:'Feiras de Adoção', icone:'shopping-bag',    grad:'linear-gradient(135deg,#FCD34D,#F59E0B)' },
+  publico: { rotulo:'Órgão Público', icone:'shield-plus',        grad:'linear-gradient(135deg,#F97316,#B45309)' }
+};
+const tipoInfo = t => TIPOS[t] || TIPOS.petshop;
+
+/* ---------- Estado e persistência ---------- */
+const clonar = o => JSON.parse(JSON.stringify(o));
+function carregar() {
+  try {
+    const bruto = localStorage.getItem(CHAVE_STORAGE);
+    if (bruto) {
+      const d = JSON.parse(bruto);
+      if (Array.isArray(d.locais) && Array.isArray(d.animais)) return d;
+    }
+  } catch (e) { /* navegador sem acesso ao localStorage */ }
+  return { locais: clonar(LOCAIS_PADRAO), animais: clonar(ANIMAIS_PADRAO) };
+}
+let estado = carregar();
+
+function salvar() {
+  try {
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado));
+    atualizarArmazenamento();
+    return true;
+  } catch (e) {
+    mostrarToast('Não foi possível salvar: o espaço do navegador está cheio. Exporte um backup e use fotos menores ou links.');
+    return false;
+  }
+}
+
+const filtros = { especie:'todos', local:'todos', idade:'todos', porte:'todos', busca:'' };
+
+/* ---------- Utilidades ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const digitos = s => String(s || '').replace(/\D/g, '');
+function linkWhats(numero, mensagem) {
+  let d = digitos(numero);
+  if (!d) return '';
+  if (d.length <= 11) d = '55' + d;
+  return `https://wa.me/${d}?text=${encodeURIComponent(mensagem)}`;
+}
+function linkTel(numero) {
+  const d = digitos(String(numero || '').split('(Ramal')[0].split('Ramal')[0]);
+  return d ? `tel:+55${d}` : '';
+}
+function enderecoCompleto(l) {
+  const partes = [l.endereco, l.bairro].filter(Boolean).join(' - ');
+  return `${partes}, Ponta Grossa - PR`;
+}
+function linkMapa(l) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoCompleto(l))}`;
+}
+function linkSite(s) {
+  if (!s) return '';
+  return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+}
+function localPorId(id) { return estado.locais.find(l => l.id === id); }
+function nomeCurto(nome) { return String(nome).split(' – ')[0].split(' (')[0]; }
+function gerarId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function normalizar(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+function imagemReserva(especie) {
+  const emoji = especie === 'gato' ? '🐱' : '🐶';
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FEF3C7'/><stop offset='1' stop-color='#FFEDD5'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><text x='50%' y='50%' font-size='180' text-anchor='middle' dominant-baseline='central'>${emoji}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+window.imagemReserva = imagemReserva;
+
+function mensagemAdocao(animal, local) {
+  const artigo = animal.sexo === 'F' ? 'a' : 'o';
+  const pronome = animal.sexo === 'F' ? 'adotá-la' : 'adotá-lo';
+  return `Olá! Vi ${artigo} ${animal.nome} no site de adoção Conexão Patinhas PG e gostaria de saber mais sobre como ${pronome} no(a) ${local ? local.nome : 'local parceiro'}!`;
+}
+
+/* Link de contato do animal: WhatsApp do local, ou telefone se o local não tiver WhatsApp */
+function contatoAnimal(animal) {
+  const local = localPorId(animal.localId);
+  if (!local) return { href:'', tipo:'nenhum' };
+  const wa = linkWhats(local.whatsapp, mensagemAdocao(animal, local));
+  if (wa) return { href: wa, tipo:'wa' };
+  const tel = linkTel(local.telefone);
+  if (tel) return { href: tel, tipo:'tel' };
+  return { href:'', tipo:'nenhum' };
+}
+
+const WA_SVG = '<svg class="wa-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.7.22 1.35.19 1.86.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.49-8.42"/></svg>';
+
+/* ---------- Mascote: Pastor Alemão em SVG ---------- */
+function mascoteSVG(variante) {
+  const comCorpo = variante !== 'mini';
+  const vb = comCorpo ? '0 0 240 260' : '20 4 200 190';
+  return `
+<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mascote: cachorro Pastor Alemão simpático">
+  ${comCorpo ? `
+  <g class="m-corpo">
+    <path d="M44 262 Q48 182 120 174 Q192 182 196 262 Z" fill="#C97A30"/>
+    <path d="M150 200 Q190 205 196 262 L160 262 Q160 222 150 200Z" fill="#2E2018" opacity=".9"/>
+    <path d="M90 200 Q50 205 44 262 L80 262 Q80 222 90 200Z" fill="#2E2018" opacity=".9"/>
+    <path d="M84 262 Q88 204 120 196 Q152 204 156 262 Z" fill="#F2C27B"/>
+    <path d="M62 186 Q120 222 178 186 L172 172 Q120 204 68 172 Z" fill="#EA580C"/>
+    <path d="M92 196 L120 246 L148 196 Q120 210 92 196 Z" fill="#F97316"/>
+    <circle cx="120" cy="214" r="4" fill="#FDE68A"/><circle cx="108" cy="204" r="3" fill="#FDE68A"/><circle cx="132" cy="204" r="3" fill="#FDE68A"/><circle cx="120" cy="230" r="3" fill="#FDE68A"/>
+    <circle cx="120" cy="188" r="8" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+    <path d="M116 188 l3 3 l5 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>` : ''}
+  <g class="m-cabeca">
+    <g class="m-orelha-e">
+      <path d="M64 96 L50 16 Q52 7 61 11 L106 58 Z" fill="#2E2018"/>
+      <path d="M69 84 L60 30 L94 62 Z" fill="#C97A30"/>
+      <path d="M71 78 L65 40 L88 62 Z" fill="#F4B6A0" opacity=".55"/>
+    </g>
+    <g class="m-orelha-d">
+      <path d="M176 96 L190 16 Q188 7 179 11 L134 58 Z" fill="#2E2018"/>
+      <path d="M171 84 L180 30 L146 62 Z" fill="#C97A30"/>
+      <path d="M169 78 L175 40 L152 62 Z" fill="#F4B6A0" opacity=".55"/>
+    </g>
+    <path d="M62 104 Q58 48 120 46 Q182 48 178 104 Q184 156 120 166 Q56 156 62 104 Z" fill="#D98B3A"/>
+    <path d="M68 92 Q70 52 120 50 Q170 52 172 92 Q150 72 120 78 Q90 72 68 92 Z" fill="#2E2018"/>
+    <path d="M111 76 Q120 104 129 76 Z" fill="#2E2018"/>
+    <ellipse cx="88" cy="136" rx="22" ry="17" fill="#F2C27B"/>
+    <ellipse cx="152" cy="136" rx="22" ry="17" fill="#F2C27B"/>
+    <ellipse cx="95" cy="91" rx="8" ry="4.5" fill="#F6CF8E"/>
+    <ellipse cx="145" cy="91" rx="8" ry="4.5" fill="#F6CF8E"/>
+    <g class="m-olho"><ellipse cx="95" cy="105" rx="8.5" ry="9.5" fill="#1A120C"/><circle cx="98" cy="101.5" r="3.2" fill="#fff"/><circle cx="92.5" cy="108.5" r="1.4" fill="#fff"/></g>
+    <g class="m-olho"><ellipse cx="145" cy="105" rx="8.5" ry="9.5" fill="#1A120C"/><circle cx="148" cy="101.5" r="3.2" fill="#fff"/><circle cx="142.5" cy="108.5" r="1.4" fill="#fff"/></g>
+    <circle cx="78" cy="124" r="7" fill="#F9A8A8" opacity=".55"/>
+    <circle cx="162" cy="124" r="7" fill="#F9A8A8" opacity=".55"/>
+    <path d="M92 124 Q92 108 120 108 Q148 108 148 124 Q150 152 120 156 Q90 152 92 124 Z" fill="#3A2A1F"/>
+    <path d="M107 118 Q120 111 133 118 Q133 129 120 131 Q107 129 107 118 Z" fill="#0F0A07"/>
+    <ellipse cx="115" cy="116.5" rx="4" ry="2" fill="#fff" opacity=".7"/>
+    <g class="m-lingua">
+      <path d="M111 143 Q110 162 120 162 Q130 162 129 143 Q120 148 111 143 Z" fill="#F47C8A"/>
+      <path d="M120 147 L120 157" stroke="#E05A6C" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M120 131 L120 139 M120 139 Q112 148 103 141 M120 139 Q128 148 137 141" stroke="#F2C27B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>`;
+}
+function montarMascotes() {
+  $$('[data-mascote]').forEach(el => {
+    const v = el.dataset.mascote === 'mini' ? 'mini' : 'grande';
+    el.innerHTML = mascoteSVG(v);
+  });
+}
+
+/* ---------- Ícones ---------- */
+function icones() {
+  if (window.lucide) { lucide.createIcons(); return; }
+  /* Reserva caso a biblioteca de ícones não carregue (sem internet) */
+  $$('.fechar').forEach(b => { if (!b.dataset.txt) { b.dataset.txt = 1; b.insertAdjacentText('beforeend', '✕'); } });
+  const mt = $('#menuToggle'); if (mt && !mt.dataset.txt) { mt.dataset.txt = 1; mt.insertAdjacentText('beforeend', '☰'); }
+  const tb = $('#topoBtn'); if (tb && !tb.dataset.txt) { tb.dataset.txt = 1; tb.insertAdjacentText('beforeend', '↑'); }
+}
+
+/* ---------- Renderização: selects de locais ---------- */
+function renderSelectsLocais() {
+  const sel = $('#filtroLocal');
+  const atual = filtros.local;
+  sel.innerHTML = `<option value="todos">📍 Todos os locais</option>` +
+    estado.locais.map(l => `<option value="${esc(l.id)}">${esc(l.nome)}${l.bairro ? ' – ' + esc(l.bairro) : ''}</option>`).join('');
+  if (!estado.locais.some(l => l.id === atual)) filtros.local = 'todos';
+  sel.value = filtros.local;
+
+  const selForm = $('#aLocal');
+  const valForm = selForm.value;
+  selForm.innerHTML = estado.locais.length
+    ? estado.locais.map(l => `<option value="${esc(l.id)}">${esc(l.nome)}</option>`).join('')
+    : `<option value="">Cadastre um local primeiro</option>`;
+  if (valForm && estado.locais.some(l => l.id === valForm)) selForm.value = valForm;
+
+  $('#footerLocais').innerHTML = estado.locais.map(l =>
+    `<li><a href="#locais">${esc(nomeCurto(l.nome))}</a></li>`).join('');
+}
+
+/* ---------- Renderização: vitrine ---------- */
+function animaisFiltrados() {
+  const termo = normalizar(filtros.busca.trim());
+  return estado.animais.filter(a => {
+    if (filtros.especie !== 'todos' && a.especie !== filtros.especie) return false;
+    if (filtros.local !== 'todos' && a.localId !== filtros.local) return false;
+    if (filtros.idade !== 'todos' && a.faixa !== filtros.idade) return false;
+    if (filtros.porte !== 'todos' && a.porte !== filtros.porte) return false;
+    if (termo) {
+      const local = localPorId(a.localId);
+      const tags = [a.vacinado&&'vacinado', a.castrado&&'castrado', a.docil&&'docil', a.microchip&&'microchipado', a.vermifugado&&'vermifugado'].filter(Boolean).join(' ');
+      const texto = normalizar([a.nome, a.resumo, a.historia, a.idade, a.porte, a.especie === 'gato' ? 'gato gata felino' : 'cachorro cao cadela', a.sexo === 'M' ? 'macho' : 'femea', tags, local ? local.nome + ' ' + local.bairro : ''].join(' '));
+      if (!texto.includes(termo)) return false;
+    }
+    return true;
+  });
+}
+
+function tagsHTML(a) {
+  const t = [];
+  if (a.vacinado) t.push('<span class="tag tag-saude"><i data-lucide="syringe" class="icone"></i>Vacinado</span>');
+  if (a.vermifugado) t.push('<span class="tag tag-saude"><i data-lucide="pill" class="icone"></i>Vermifugado</span>');
+  if (a.castrado) t.push('<span class="tag tag-saude"><i data-lucide="shield-check" class="icone"></i>Castrado</span>');
+  if (a.microchip) t.push('<span class="tag tag-saude"><i data-lucide="cpu" class="icone"></i>Microchip</span>');
+  if (a.docil) t.push('<span class="tag tag-docil"><i data-lucide="heart" class="icone"></i>Dócil</span>');
+  t.push(`<span class="tag tag-porte"><i data-lucide="ruler" class="icone"></i>Porte ${esc(a.porte)}</span>`);
+  return t.join('');
+}
+
+function botaoAdotar(a, classeExtra='') {
+  const c = contatoAnimal(a);
+  if (c.tipo === 'wa') return `<a class="btn btn-wa ${classeExtra}" href="${esc(c.href)}" target="_blank" rel="noopener">${WA_SVG}Quero Adotar</a>`;
+  if (c.tipo === 'tel') return `<a class="btn btn-wa ${classeExtra}" href="${esc(c.href)}"><i data-lucide="phone" class="icone"></i>Ligar p/ Adotar</a>`;
+  return `<button class="btn btn-fantasma ${classeExtra}" disabled>Sem contato</button>`;
+}
+
+function renderAnimais() {
+  const lista = animaisFiltrados();
+  const grid = $('#gridPets');
+  const total = estado.animais.length;
+  const local = filtros.local !== 'todos' ? localPorId(filtros.local) : null;
+  $('#resultadoTexto').innerHTML = `Mostrando <strong>${lista.length}</strong> de ${total} ${total === 1 ? 'animal' : 'animais'}${local ? ` em <strong>${esc(nomeCurto(local.nome))}</strong>` : ''}`;
+
+  if (!lista.length) {
+    grid.innerHTML = `<div class="vazio"><div class="emoji">🐾</div><h3>Nenhum animal encontrado</h3><p>Tente mudar os filtros ou buscar outro termo. Novos amigos chegam toda semana!</p><button class="btn btn-primario btn-sm" data-acao="limpar"><i data-lucide="rotate-ccw" class="icone"></i>Ver todos os animais</button></div>`;
+    icones();
+    return;
+  }
+
+  grid.innerHTML = lista.map((a, i) => {
+    const l = localPorId(a.localId);
+    const nomeLocal = l ? nomeCurto(l.nome) : 'Local não informado';
+    return `
+    <article class="pet-card" style="animation-delay:${Math.min(i, 8) * 60}ms">
+      <div class="pet-foto" data-acao="detalhe" data-id="${esc(a.id)}" role="button" tabindex="0" aria-label="Ver detalhes de ${esc(a.nome)}">
+        <img src="${esc(a.foto || imagemReserva(a.especie))}" alt="${esc(a.nome)}, ${a.especie === 'gato' ? 'gato' : 'cachorro'} para adoção" loading="lazy" onerror="this.onerror=null;this.src=imagemReserva('${a.especie === 'gato' ? 'gato' : 'cao'}')">
+        <span class="badge badge-local"><i data-lucide="map-pin" class="icone"></i>${esc(nomeLocal)}</span>
+        <span class="badge badge-sexo ${a.sexo === 'F' ? 'f' : 'm'}">${a.sexo === 'F' ? 'Fêmea ♀' : 'Macho ♂'}</span>
+        <span class="badge-especie">${a.especie === 'gato' ? '🐱 Gato' : '🐶 Cachorro'}</span>
+      </div>
+      <div class="pet-corpo">
+        <h3>${esc(a.nome)} <small>• ${esc(a.idade)}</small></h3>
+        <div class="pet-local-linha"><i data-lucide="home" class="icone"></i>${l ? esc(l.bairro || 'Ponta Grossa') : '—'} • Ponta Grossa</div>
+        <div class="tags">${tagsHTML(a)}</div>
+        <p class="resumo">${esc(a.resumo)}</p>
+        <div class="pet-acoes">
+          <button class="btn btn-secundario" data-acao="detalhe" data-id="${esc(a.id)}"><i data-lucide="book-open" class="icone"></i>Ver História e Local</button>
+          ${botaoAdotar(a)}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  icones();
+}
+
+/* ---------- Renderização: locais ---------- */
+function renderLocais() {
+  const grid = $('#gridLocais');
+  if (!estado.locais.length) {
+    grid.innerHTML = `<div class="vazio"><div class="emoji">🏪</div><h3>Nenhum local cadastrado</h3><p>Use a Área do Parceiro para adicionar o primeiro.</p></div>`;
+    return;
+  }
+  grid.innerHTML = estado.locais.map(l => {
+    const t = tipoInfo(l.tipo);
+    const qtd = estado.animais.filter(a => a.localId === l.id).length;
+    const wa = linkWhats(l.whatsapp, `Olá! Encontrei o(a) ${l.nome} no site Conexão Patinhas PG e gostaria de informações sobre adoção de animais.`);
+    const tel = linkTel(l.telefone);
+    const site = linkSite(l.site);
+    return `
+    <article class="local-card revelar">
+      <div class="local-topo" style="background:${t.grad}">
+        <div class="ic-grande"><i data-lucide="${t.icone}" class="icone"></i></div>
+        <div><span class="tipo">${esc(t.rotulo)}</span><h3>${esc(l.nome)}</h3></div>
+      </div>
+      <div class="local-corpo">
+        ${l.descricao ? `<p class="local-desc">${esc(l.descricao)}</p>` : ''}
+        <ul class="info-lista">
+          <li><i data-lucide="map-pin" class="icone"></i><span>${esc(l.endereco)}${l.bairro ? ' – ' + esc(l.bairro) : ''}<br><small style="color:var(--cinza)">Ponta Grossa - PR</small></span></li>
+          ${l.horario ? `<li><i data-lucide="clock" class="icone"></i><span>${esc(l.horario)}</span></li>` : ''}
+          ${l.telefone ? `<li><i data-lucide="phone" class="icone"></i><span>${tel ? `<a href="${esc(tel)}">${esc(l.telefone)}</a>` : esc(l.telefone)}</span></li>` : ''}
+          ${l.whatsapp ? `<li><i data-lucide="message-circle" class="icone"></i><span><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(l.whatsapp)}</a> (WhatsApp)</span></li>` : ''}
+          ${site ? `<li><i data-lucide="link" class="icone"></i><span><a href="${esc(site)}" target="_blank" rel="noopener">${esc(l.site)}</a></span></li>` : ''}
+        </ul>
+        <div class="contador-local"><span class="num">${qtd}</span>${qtd === 1 ? 'animal disponível' : 'animais disponíveis'} neste local agora</div>
+        <div class="local-acoes">
+          <button class="btn btn-primario ${(l.semEnderecoFixo && !wa) ? 'full' : ''}" data-acao="filtrar-local" data-id="${esc(l.id)}"><i data-lucide="filter" class="icone"></i>Filtrar animais deste local</button>
+          ${!l.semEnderecoFixo
+            ? `<a class="btn btn-secundario" href="${esc(linkMapa(l))}" target="_blank" rel="noopener"><i data-lucide="navigation" class="icone"></i>Como Chegar (Mapa)</a>`
+            : (site ? `<a class="btn btn-secundario" href="${esc(site)}" target="_blank" rel="noopener"><i data-lucide="link" class="icone"></i>Links da ONG</a>` : '')}
+          ${wa ? `<a class="btn btn-wa full" href="${esc(wa)}" target="_blank" rel="noopener">${WA_SVG}Chamar no WhatsApp</a>`
+               : (tel ? `<a class="btn btn-wa full" href="${esc(tel)}"><i data-lucide="phone" class="icone"></i>Ligar para o local</a>` : '')}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  icones();
+  observarRevelar();
+}
+
+/* ---------- Estatísticas ---------- */
+function animarNumero(el, alvo) {
+  const inicio = performance.now(), dur = 900, de = 0;
+  function passo(t) {
+    const p = Math.min(1, (t - inicio) / dur);
+    el.textContent = Math.round(de + (alvo - de) * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+function atualizarEstatisticas(animar=false) {
+  const caes = estado.animais.filter(a => a.especie === 'cao').length;
+  const gatos = estado.animais.filter(a => a.especie === 'gato').length;
+  const valores = { caes, gatos, locais: estado.locais.length };
+  $$('[data-contar]').forEach(el => {
+    const v = valores[el.dataset.contar];
+    if (animar) animarNumero(el, v); else el.textContent = v;
+  });
+  $('#heroQtdAnimais').textContent = (estado.animais.length > 0 ? '+' : '') + estado.animais.length;
+  $('#heroQtdLocais').textContent = estado.locais.length;
+}
+
+function renderTudo() {
+  renderSelectsLocais();
+  renderAnimais();
+  renderLocais();
+  atualizarEstatisticas();
+  renderListasAdmin();
+}
+
+/* ---------- Modal de detalhes ---------- */
+function abrirDetalhe(id) {
+  const a = estado.animais.find(x => x.id === id);
+  if (!a) return;
+  const l = localPorId(a.localId);
+  const conv = (ok, icone, txt) => `<div class="conv ${ok ? 'sim' : 'nao'}"><i data-lucide="${icone}" class="icone"></i>${ok ? '' : 'Não indicado: '}${txt}</div>`;
+  const waLocal = l ? linkWhats(l.whatsapp, mensagemAdocao(a, l)) : '';
+  const telLocal = l ? linkTel(l.telefone) : '';
+  const site = l ? linkSite(l.site) : '';
+
+  $('#detalheConteudo').innerHTML = `
+  <div class="detalhe-grid">
+    <div class="detalhe-foto">
+      <img src="${esc(a.foto || imagemReserva(a.especie))}" alt="${esc(a.nome)}" onerror="this.onerror=null;this.src=imagemReserva('${a.especie === 'gato' ? 'gato' : 'cao'}')">
+      <span class="badge badge-sexo ${a.sexo === 'F' ? 'f' : 'm'}">${a.sexo === 'F' ? 'Fêmea ♀' : 'Macho ♂'}</span>
+      <span class="badge-especie">${a.especie === 'gato' ? '🐱 Gato' : '🐶 Cachorro'} • Porte ${esc(a.porte)}</span>
+    </div>
+    <div class="detalhe-info">
+      <div>
+        <h2 id="detalheNome">${esc(a.nome)}</h2>
+        <p class="sub">${esc(a.idade)} • ${a.faixa === 'filhote' ? 'Filhote' : 'Adulto'} • ${a.especie === 'gato' ? 'Gato' : 'Cachorro'}</p>
+      </div>
+      <div class="tags">${tagsHTML(a)}</div>
+      <div>
+        <h4><i data-lucide="book-heart" class="icone"></i>História e temperamento</h4>
+        <p class="historia">${esc(a.historia || a.resumo)}</p>
+      </div>
+      <div>
+        <h4><i data-lucide="users" class="icone"></i>Convivência</h4>
+        <div class="convivencia">
+          ${conv(a.criancas, 'baby', 'Crianças')}
+          ${conv(a.outrosAnimais, 'paw-print', 'Outros pets')}
+          ${conv(a.apartamento, 'building-2', 'Apartamento')}
+        </div>
+      </div>
+      ${l ? `
+      <div class="caixa-local">
+        <div class="nome-local"><i data-lucide="${tipoInfo(l.tipo).icone}" class="icone" style="color:var(--laranja-esc)"></i>Onde ${a.sexo === 'F' ? 'ela' : 'ele'} está: ${esc(l.nome)}</div>
+        <ul class="info-lista">
+          <li><i data-lucide="map-pin" class="icone"></i><span>${esc(enderecoCompleto(l))}</span></li>
+          ${l.horario ? `<li><i data-lucide="clock" class="icone"></i><span><b>Visitação:</b> ${esc(l.horario)}</span></li>` : ''}
+          ${l.telefone ? `<li><i data-lucide="phone" class="icone"></i><span>${telLocal ? `<a href="${esc(telLocal)}">${esc(l.telefone)}</a>` : esc(l.telefone)}</span></li>` : ''}
+          ${l.whatsapp ? `<li><i data-lucide="message-circle" class="icone"></i><span>WhatsApp: <a href="${esc(waLocal)}" target="_blank" rel="noopener">${esc(l.whatsapp)}</a></span></li>` : ''}
+          ${site ? `<li><i data-lucide="link" class="icone"></i><span><a href="${esc(site)}" target="_blank" rel="noopener">${esc(l.site)}</a></span></li>` : ''}
+        </ul>
+        <div class="acoes">
+          ${!l.semEnderecoFixo ? `<a class="btn btn-secundario" href="${esc(linkMapa(l))}" target="_blank" rel="noopener"><i data-lucide="map" class="icone"></i>Ver no Google Maps</a>` : (site ? `<a class="btn btn-secundario" href="${esc(site)}" target="_blank" rel="noopener"><i data-lucide="link" class="icone"></i>Links da ONG</a>` : '')}
+          ${waLocal ? `<a class="btn btn-wa ${(l.semEnderecoFixo && !site) ? 'full' : ''}" href="${esc(waLocal)}" target="_blank" rel="noopener">${WA_SVG}Chamar no WhatsApp</a>`
+                    : (telLocal ? `<a class="btn btn-wa" href="${esc(telLocal)}"><i data-lucide="phone" class="icone"></i>Ligar para o local</a>` : '')}
+        </div>
+      </div>` : `<p class="dica">Local não informado.</p>`}
+    </div>
+  </div>`;
+  abrirModal('#modalDetalhe');
+  icones();
+}
+
+/* ---------- Abertura e fechamento de modais ---------- */
+let ultimoFoco = null;
+function abrirModal(sel) {
+  ultimoFoco = document.activeElement;
+  const m = $(sel);
+  m.classList.add('aberto');
+  document.body.classList.add('travado');
+  m.querySelector('.modal-caixa').scrollTop = 0;
+  setTimeout(() => m.querySelector('.fechar').focus(), 50);
+}
+function fecharModal(m) {
+  m.classList.remove('aberto');
+  if (!$$('.modal.aberto').length) document.body.classList.remove('travado');
+  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+$$('.modal').forEach(m => {
+  m.addEventListener('click', e => {
+    if (e.target === m || e.target.closest('[data-fechar]')) fecharModal(m);
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $$('.modal.aberto').forEach(fecharModal);
+});
+
+/* ---------- Eventos da vitrine ---------- */
+$('#gridPets').addEventListener('click', e => {
+  const alvo = e.target.closest('[data-acao]');
+  if (!alvo) return;
+  if (alvo.dataset.acao === 'detalhe') abrirDetalhe(alvo.dataset.id);
+  if (alvo.dataset.acao === 'limpar') limparFiltros();
+});
+$('#gridPets').addEventListener('keydown', e => {
+  const alvo = e.target.closest('.pet-foto[data-acao="detalhe"]');
+  if (alvo && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirDetalhe(alvo.dataset.id); }
+});
+$('#gridLocais').addEventListener('click', e => {
+  const alvo = e.target.closest('[data-acao="filtrar-local"]');
+  if (!alvo) return;
+  filtrarPorLocal(alvo.dataset.id);
+});
+function filtrarPorLocal(id) {
+  filtros.local = id;
+  $('#filtroLocal').value = id;
+  renderAnimais();
+  document.getElementById('adotar').scrollIntoView({ behavior:'smooth' });
+  const l = localPorId(id);
+  if (l) mostrarToast(`Mostrando os animais de ${nomeCurto(l.nome)} 🐾`);
+}
+
+/* ---------- Filtros ---------- */
+$('#filtroEspecie').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  $$('#filtroEspecie .chip').forEach(c => c.classList.toggle('ativo', c === chip));
+  filtros.especie = chip.dataset.valor;
+  renderAnimais();
+});
+$('#filtroLocal').addEventListener('change', e => { filtros.local = e.target.value; renderAnimais(); });
+$('#filtroIdade').addEventListener('change', e => { filtros.idade = e.target.value; renderAnimais(); });
+$('#filtroPorte').addEventListener('change', e => { filtros.porte = e.target.value; renderAnimais(); });
+let tempoBusca;
+$('#filtroBusca').addEventListener('input', e => {
+  clearTimeout(tempoBusca);
+  tempoBusca = setTimeout(() => { filtros.busca = e.target.value; renderAnimais(); }, 180);
+});
+function limparFiltros() {
+  Object.assign(filtros, { especie:'todos', local:'todos', idade:'todos', porte:'todos', busca:'' });
+  $$('#filtroEspecie .chip').forEach(c => c.classList.toggle('ativo', c.dataset.valor === 'todos'));
+  $('#filtroLocal').value = 'todos';
+  $('#filtroIdade').value = 'todos';
+  $('#filtroPorte').value = 'todos';
+  $('#filtroBusca').value = '';
+  renderAnimais();
+}
+$('#limparFiltros').addEventListener('click', limparFiltros);
+
+/* ---------- Área do Parceiro (admin) ---------- */
+function irParaAba(nome) {
+  $$('.aba').forEach(a => a.classList.toggle('ativa', a.dataset.aba === nome));
+  $$('.painel').forEach(p => p.classList.toggle('ativo', p.dataset.painel === nome));
+  if (nome === 'dados') atualizarArmazenamento();
+}
+$$('.aba').forEach(a => a.addEventListener('click', () => irParaAba(a.dataset.aba)));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-abrir-admin]');
+  if (b) {
+    e.preventDefault();
+    fecharMenu();
+    irParaAba(b.dataset.abrirAdmin || 'animal');
+    abrirModal('#modalAdmin');
+  }
+  const ir = e.target.closest('[data-ir-aba]');
+  if (ir) irParaAba(ir.dataset.irAba);
+});
+
+/* --- Foto: upload com redução automática ou URL --- */
+let fotoPendente = null;
+function lerImagemReduzida(arquivo, max = 900, qualidade = 0.78) {
+  return new Promise((resolve, reject) => {
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const escala = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * escala);
+        c.height = Math.round(img.height * escala);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', qualidade));
+      };
+      img.onerror = reject;
+      img.src = leitor.result;
+    };
+    leitor.onerror = reject;
+    leitor.readAsDataURL(arquivo);
+  });
+}
+function mostrarPreview(src) {
+  const p = $('#previewFoto');
+  p.innerHTML = src ? `<img src="${esc(src)}" alt="Pré-visualização" onerror="this.parentNode.textContent='Não foi possível carregar a imagem'">` : 'Pré-visualização da foto';
+}
+$('#inputFotoArquivo').addEventListener('change', async e => {
+  const arq = e.target.files[0];
+  if (!arq) return;
+  try {
+    fotoPendente = await lerImagemReduzida(arq);
+    $('#inputFotoUrl').value = '';
+    mostrarPreview(fotoPendente);
+  } catch (err) {
+    mostrarToast('Não foi possível ler esta imagem. Tente outra foto.');
+  }
+});
+$('#inputFotoUrl').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  if (v) { fotoPendente = null; mostrarPreview(v); }
+  else mostrarPreview(fotoPendente || fotoEdicaoAtual);
+});
+
+/* --- Formulário de animal --- */
+let fotoEdicaoAtual = null;
+const formAnimal = $('#formAnimal');
+const CAMPOS_BOOL_ANIMAL = ['vacinado','vermifugado','castrado','microchip','docil','criancas','outrosAnimais','apartamento'];
+
+function resetarFormAnimal() {
+  formAnimal.reset();
+  formAnimal.id.value = '';
+  fotoPendente = null;
+  fotoEdicaoAtual = null;
+  $('#inputFotoArquivo').value = '';
+  mostrarPreview(null);
+  $('#avisoEditAnimal').classList.remove('ativo');
+  $('#btnSalvarAnimal').innerHTML = '<i data-lucide="save" class="icone"></i>Salvar animal';
+  renderSelectsLocais();
+  icones();
+}
+$('#limparFormAnimal').addEventListener('click', e => { e.preventDefault(); resetarFormAnimal(); });
+$('#cancelarEditAnimal').addEventListener('click', resetarFormAnimal);
+
+formAnimal.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!estado.locais.length) { mostrarToast('Cadastre um local antes de cadastrar animais.'); irParaAba('locais'); return; }
+  const f = formAnimal;
+  const id = f.id.value;
+  const url = f.fotoUrl.value.trim();
+  const dados = {
+    nome: f.nome.value.trim(),
+    idade: f.idade.value.trim(),
+    especie: f.especie.value,
+    sexo: f.sexo.value,
+    faixa: f.faixa.value,
+    porte: f.porte.value,
+    localId: f.localId.value,
+    resumo: f.resumo.value.trim(),
+    historia: f.historia.value.trim(),
+    foto: fotoPendente || url || fotoEdicaoAtual || ''
+  };
+  CAMPOS_BOOL_ANIMAL.forEach(c => dados[c] = f[c].checked);
+  if (!dados.nome || !dados.idade || !dados.resumo) { mostrarToast('Preencha nome, idade e resumo.'); return; }
+
+  const backup = clonar(estado.animais);
+  if (id) {
+    const i = estado.animais.findIndex(a => a.id === id);
+    if (i > -1) estado.animais[i] = { ...estado.animais[i], ...dados };
+  } else {
+    estado.animais.unshift({ id: gerarId('a'), ...dados });
+  }
+  if (!salvar()) { estado.animais = backup; return; }
+  mostrarToast(id ? `${dados.nome} foi atualizado(a)! ✏️` : `${dados.nome} foi cadastrado(a) com sucesso! 🎉`);
+  resetarFormAnimal();
+  renderTudo();
+  irParaAba('gerenciar');
+});
+
+function editarAnimal(id) {
+  const a = estado.animais.find(x => x.id === id);
+  if (!a) return;
+  irParaAba('animal');
+  const f = formAnimal;
+  f.id.value = a.id;
+  f.nome.value = a.nome;
+  f.idade.value = a.idade;
+  f.especie.value = a.especie;
+  f.sexo.value = a.sexo;
+  f.faixa.value = a.faixa;
+  f.porte.value = a.porte;
+  f.localId.value = a.localId;
+  f.resumo.value = a.resumo || '';
+  f.historia.value = a.historia || '';
+  CAMPOS_BOOL_ANIMAL.forEach(c => f[c].checked = !!a[c]);
+  fotoPendente = null;
+  fotoEdicaoAtual = a.foto || null;
+  f.fotoUrl.value = (a.foto && !a.foto.startsWith('data:')) ? a.foto : '';
+  mostrarPreview(a.foto);
+  $('#nomeEditAnimal').textContent = a.nome;
+  $('#avisoEditAnimal').classList.add('ativo');
+  $('#btnSalvarAnimal').innerHTML = '<i data-lucide="save" class="icone"></i>Salvar alterações';
+  icones();
+  $('#modalAdmin .modal-caixa').scrollTop = 0;
+}
+function excluirAnimal(id) {
+  const a = estado.animais.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`Remover ${a.nome} da vitrine? (Use quando ele(a) for adotado(a) 🧡)`)) return;
+  estado.animais = estado.animais.filter(x => x.id !== id);
+  salvar();
+  renderTudo();
+  mostrarToast(`${a.nome} foi removido(a) da vitrine.`);
+}
+
+/* --- Formulário de local --- */
+const formLocal = $('#formLocal');
+function resetarFormLocal() {
+  formLocal.reset();
+  formLocal.id.value = '';
+  $('#avisoEditLocal').classList.remove('ativo');
+  $('#btnSalvarLocal').innerHTML = '<i data-lucide="save" class="icone"></i>Salvar local';
+  icones();
+}
+$('#limparFormLocal').addEventListener('click', e => { e.preventDefault(); resetarFormLocal(); });
+$('#cancelarEditLocal').addEventListener('click', resetarFormLocal);
+
+formLocal.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = formLocal;
+  const id = f.id.value;
+  const dados = {
+    nome: f.nome.value.trim(),
+    tipo: f.tipo.value,
+    descricao: f.descricao.value.trim(),
+    endereco: f.endereco.value.trim(),
+    bairro: f.bairro.value.trim(),
+    horario: f.horario.value.trim(),
+    telefone: f.telefone.value.trim(),
+    whatsapp: f.whatsapp.value.trim(),
+    site: f.site.value.trim(),
+    semEnderecoFixo: f.semEnderecoFixo.checked
+  };
+  if (!dados.nome || !dados.endereco) { mostrarToast('Preencha o nome e o endereço do local.'); return; }
+  if (!dados.whatsapp && !dados.telefone) { mostrarToast('Informe ao menos um telefone ou WhatsApp.'); return; }
+  const backup = clonar(estado.locais);
+  if (id) {
+    const i = estado.locais.findIndex(l => l.id === id);
+    if (i > -1) estado.locais[i] = { ...estado.locais[i], ...dados };
+  } else {
+    estado.locais.push({ id: gerarId('l'), ...dados });
+  }
+  if (!salvar()) { estado.locais = backup; return; }
+  mostrarToast(id ? 'Local atualizado! ✏️' : `${nomeCurto(dados.nome)} agora é um Ponto Parceiro! 🏪`);
+  resetarFormLocal();
+  renderTudo();
+});
+
+function editarLocal(id) {
+  const l = localPorId(id);
+  if (!l) return;
+  const f = formLocal;
+  f.id.value = l.id;
+  f.nome.value = l.nome;
+  f.tipo.value = l.tipo || 'petshop';
+  f.descricao.value = l.descricao || '';
+  f.endereco.value = l.endereco || '';
+  f.bairro.value = l.bairro || '';
+  f.horario.value = l.horario || '';
+  f.telefone.value = l.telefone || '';
+  f.whatsapp.value = l.whatsapp || '';
+  f.site.value = l.site || '';
+  f.semEnderecoFixo.checked = !!l.semEnderecoFixo;
+  $('#nomeEditLocal').textContent = l.nome;
+  $('#avisoEditLocal').classList.add('ativo');
+  $('#btnSalvarLocal').innerHTML = '<i data-lucide="save" class="icone"></i>Salvar alterações';
+  icones();
+  $('#modalAdmin .modal-caixa').scrollTop = 0;
+}
+function excluirLocal(id) {
+  const l = localPorId(id);
+  if (!l) return;
+  const vinculados = estado.animais.filter(a => a.localId === id).length;
+  const msg = vinculados
+    ? `${l.nome} possui ${vinculados} animal(is) vinculado(s). Excluir o local também removerá esses animais. Deseja continuar?`
+    : `Excluir o local ${l.nome}?`;
+  if (!confirm(msg)) return;
+  estado.locais = estado.locais.filter(x => x.id !== id);
+  estado.animais = estado.animais.filter(a => a.localId !== id);
+  if (filtros.local === id) filtros.local = 'todos';
+  salvar();
+  renderTudo();
+  mostrarToast('Local excluído.');
+}
+
+/* --- Listas do admin --- */
+function renderListasAdmin() {
+  $('#qtdAdmin').textContent = estado.animais.length;
+  $('#listaAnimaisAdmin').innerHTML = estado.animais.length ? estado.animais.map(a => {
+    const l = localPorId(a.localId);
+    return `<div class="item-admin">
+      <img src="${esc(a.foto || imagemReserva(a.especie))}" alt="" onerror="this.onerror=null;this.src=imagemReserva('${a.especie === 'gato' ? 'gato' : 'cao'}')">
+      <div class="txt"><strong>${a.especie === 'gato' ? '🐱' : '🐶'} ${esc(a.nome)} • ${esc(a.idade)}</strong><span>${l ? esc(l.nome) : 'Sem local'}</span></div>
+      <div class="acoes">
+        <button class="btn-icone" data-editar-animal="${esc(a.id)}" title="Editar"><i data-lucide="pencil" class="icone"></i></button>
+        <button class="btn-icone del" data-excluir-animal="${esc(a.id)}" title="Remover (adotado)"><i data-lucide="trash-2" class="icone"></i></button>
+      </div>
+    </div>`;
+  }).join('') : '<p class="dica">Nenhum animal cadastrado ainda.</p>';
+
+  $('#listaLocaisAdmin').innerHTML = estado.locais.length ? estado.locais.map(l => {
+    const t = tipoInfo(l.tipo);
+    const qtd = estado.animais.filter(a => a.localId === l.id).length;
+    return `<div class="item-admin">
+      <div class="ic-item" style="background:${t.grad}"><i data-lucide="${t.icone}" class="icone"></i></div>
+      <div class="txt"><strong>${esc(l.nome)}</strong><span>${esc(l.endereco)}${l.bairro ? ' – ' + esc(l.bairro) : ''} • ${qtd} animal(is)</span></div>
+      <div class="acoes">
+        <button class="btn-icone" data-editar-local="${esc(l.id)}" title="Editar"><i data-lucide="pencil" class="icone"></i></button>
+        <button class="btn-icone del" data-excluir-local="${esc(l.id)}" title="Excluir"><i data-lucide="trash-2" class="icone"></i></button>
+      </div>
+    </div>`;
+  }).join('') : '<p class="dica">Nenhum local cadastrado ainda.</p>';
+  icones();
+}
+$('#modalAdmin').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.editarAnimal) editarAnimal(b.dataset.editarAnimal);
+  if (b.dataset.excluirAnimal) excluirAnimal(b.dataset.excluirAnimal);
+  if (b.dataset.editarLocal) editarLocal(b.dataset.editarLocal);
+  if (b.dataset.excluirLocal) excluirLocal(b.dataset.excluirLocal);
+});
+
+/* --- Exportar / importar / resetar --- */
+$('#btnExportar').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(estado, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const hoje = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `conexao-patinhas-pg-backup-${hoje}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  mostrarToast('Backup exportado! 📦');
+});
+$('#inputImportar').addEventListener('change', e => {
+  const arq = e.target.files[0];
+  if (!arq) return;
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    try {
+      const d = JSON.parse(leitor.result);
+      if (!Array.isArray(d.locais) || !Array.isArray(d.animais)) throw new Error('formato');
+      if (!confirm(`Importar ${d.animais.length} animais e ${d.locais.length} locais? Os dados atuais serão substituídos.`)) return;
+      const anterior = estado;
+      estado = { locais: d.locais, animais: d.animais };
+      if (!salvar()) { estado = anterior; return; }
+      limparFiltros();
+      renderTudo();
+      mostrarToast('Dados importados com sucesso! ✅');
+    } catch (err) {
+      mostrarToast('Arquivo inválido. Use um backup exportado por este site.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+  leitor.readAsText(arq);
+});
+$('#btnResetar').addEventListener('click', () => {
+  if (!confirm('Tem certeza? Tudo o que foi cadastrado neste navegador será apagado e o site voltará aos dados iniciais.')) return;
+  try { localStorage.removeItem(CHAVE_STORAGE); } catch (e) {}
+  estado = { locais: clonar(LOCAIS_PADRAO), animais: clonar(ANIMAIS_PADRAO) };
+  resetarFormAnimal();
+  resetarFormLocal();
+  limparFiltros();
+  renderTudo();
+  atualizarArmazenamento();
+  mostrarToast('Dados restaurados para o padrão. 🔄');
+});
+function atualizarArmazenamento() {
+  let usado = 0;
+  try { usado = (localStorage.getItem(CHAVE_STORAGE) || '').length * 2; } catch (e) {}
+  const limite = 5 * 1024 * 1024;
+  const pct = Math.min(100, (usado / limite) * 100);
+  const txt = $('#txtArmazenamento');
+  if (txt) txt.textContent = `Espaço usado no navegador: ${(usado / 1024).toFixed(0)} KB de ~5 MB (${pct.toFixed(1)}%)`;
+  const barra = $('#barraArmazenamento');
+  if (barra) barra.style.width = pct + '%';
+}
+
+/* ---------- Toast ---------- */
+let tempoToast;
+function mostrarToast(msg) {
+  $('#toastTexto').textContent = msg;
+  $('#toast').classList.add('ativo');
+  clearTimeout(tempoToast);
+  tempoToast = setTimeout(() => $('#toast').classList.remove('ativo'), 3200);
+}
+
+/* ---------- Navbar, menu mobile e rolagem ---------- */
+const navbar = $('#navbar');
+const navLinks = $('#navLinks');
+const menuToggle = $('#menuToggle');
+function fecharMenu() { navLinks.classList.remove('aberto'); menuToggle.setAttribute('aria-expanded', 'false'); }
+menuToggle.addEventListener('click', () => {
+  const aberto = navLinks.classList.toggle('aberto');
+  menuToggle.setAttribute('aria-expanded', String(aberto));
+});
+$$('.nav-links a').forEach(a => a.addEventListener('click', fecharMenu));
+document.addEventListener('click', e => {
+  if (!e.target.closest('#navLinks') && !e.target.closest('#menuToggle')) fecharMenu();
+});
+
+const secoes = ['inicio', 'adotar', 'locais', 'como-funciona'].map(id => document.getElementById(id));
+function aoRolar() {
+  const y = window.scrollY;
+  navbar.classList.toggle('rolado', y > 20);
+  $('#topoBtn').classList.toggle('ativo', y > 700);
+  let atual = 'inicio';
+  secoes.forEach(s => { if (s && y + 120 >= s.offsetTop) atual = s.id; });
+  $$('.nav-links a').forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + atual));
+}
+window.addEventListener('scroll', aoRolar, { passive:true });
+$('#topoBtn').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* ---------- Revelar ao rolar ---------- */
+let observador;
+function observarRevelar() {
+  if (!('IntersectionObserver' in window)) { $$('.revelar').forEach(el => el.classList.add('visivel')); return; }
+  if (!observador) {
+    observador = new IntersectionObserver(entradas => {
+      entradas.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('visivel');
+          if (en.target.classList.contains('numero') && !en.target.dataset.contado) {
+            en.target.dataset.contado = '1';
+            const el = en.target.querySelector('[data-contar]');
+            if (el) animarNumero(el, Number(el.textContent) || 0);
+          }
+          observador.unobserve(en.target);
+        }
+      });
+    }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+  }
+  $$('.revelar:not(.visivel)').forEach(el => observador.observe(el));
+}
+
+/* ---------- Inicialização ---------- */
+montarMascotes();
+renderTudo();
+icones();
+observarRevelar();
+aoRolar();
+atualizarArmazenamento();
+</script>
+</body>
+</html>
